@@ -1,0 +1,417 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { products, categories } from "@/data/products";
+import ProductCard from "@/components/ProductCard";
+import SectionTitle, { ArrowBtns } from "@/components/SectionTitle";
+import Services from "@/components/Services";
+import { Chevron } from "@/components/Icons";
+
+function useCountdown(seconds) {
+  const [t, setT] = useState(seconds);
+  useEffect(() => {
+    const id = setInterval(() => setT((x) => (x > 0 ? x - 1 : seconds)), 1000);
+    return () => clearInterval(id);
+  }, [seconds]);
+  return {
+    d: Math.floor(t / 86400),
+    h: Math.floor((t % 86400) / 3600),
+    m: Math.floor((t % 3600) / 60),
+    s: t % 60,
+  };
+}
+const pad = (n) => String(n).padStart(2, "0");
+
+const heroSlides = [
+  {
+    series: "iPhone 18 Series",
+    headlineLine1: "Apple Event",
+    headlineLine2: "Live Showcase",
+    img: "/products/Apple-event.png",
+    alt: "Apple Event iPhone 18 Series",
+    href: "/shop?cat=Electronics",
+  },
+  {
+    series: "iPhone 18",
+    headlineLine1: "Introducing the",
+    headlineLine2: "New iPhone 18",
+    img: "/products/introducing-the-new-iphone-18.png",
+    alt: "Introducing the new iPhone 18",
+    href: "/shop?cat=Electronics",
+  },
+  {
+    series: "iPhone 18 Pro",
+    headlineLine1: "iPhone 18 Pro",
+    headlineLine2: "Next-Gen Power",
+    img: "/products/iphone18pro.png",
+    alt: "iPhone 18 Pro",
+    href: "/shop?cat=Electronics",
+  },
+  {
+    series: "iPhone 18 Pro Camera",
+    headlineLine1: "Pro Camera",
+    headlineLine2: "Major Upgrade",
+    img: "/products/iphone-18-pro-camera-upgrade.png",
+    alt: "iPhone 18 Pro Camera Upgrade",
+    href: "/shop?cat=Electronics",
+  },
+];
+
+const cats = [
+  {
+    name: "Phones",
+    icon: (
+      <svg viewBox="0 0 56 56" className="w-12 h-12" fill="none" stroke="currentColor" strokeWidth="2.2">
+        <rect x="17" y="7" width="22" height="42" rx="4" />
+        <line x1="25" y1="12" x2="31" y2="12" strokeLinecap="round" />
+        <circle cx="28" cy="43" r="1.5" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    name: "Computers",
+    icon: (
+      <svg viewBox="0 0 56 56" className="w-12 h-12" fill="none" stroke="currentColor" strokeWidth="2.2">
+        <rect x="9" y="10" width="38" height="27" rx="3" />
+        <line x1="22" y1="45" x2="34" y2="45" strokeLinecap="round" />
+        <line x1="28" y1="37" x2="28" y2="45" />
+      </svg>
+    ),
+  },
+  {
+    name: "SmartWatch",
+    icon: (
+      <svg viewBox="0 0 56 56" className="w-12 h-12" fill="none" stroke="currentColor" strokeWidth="2.2">
+        <rect x="17" y="15" width="22" height="26" rx="6" />
+        <path d="M22 15V9h12v6" />
+        <path d="M22 41v6h12v-6" />
+        <line x1="24" y1="25" x2="24" y2="31" strokeLinecap="round" />
+        <line x1="28" y1="23" x2="28" y2="33" strokeLinecap="round" />
+        <line x1="32" y1="26" x2="32" y2="30" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    name: "Camera",
+    icon: (
+      <svg viewBox="0 0 56 56" className="w-12 h-12" fill="none" stroke="currentColor" strokeWidth="2.2">
+        <path d="M10 21a4 4 0 0 1 4-4h5l3-4h12l3 4h5a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V21Z" />
+        <circle cx="28" cy="31" r="7" />
+        <circle cx="28" cy="31" r="2.2" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    name: "HeadPhones",
+    icon: (
+      <svg viewBox="0 0 56 56" className="w-12 h-12" fill="none" stroke="currentColor" strokeWidth="2.2">
+        <path d="M12 31v-3a16 16 0 0 1 32 0v3" />
+        <rect x="9" y="29" width="7" height="13" rx="3" />
+        <rect x="40" y="29" width="7" height="13" rx="3" />
+      </svg>
+    ),
+  },
+  {
+    name: "Gaming",
+    icon: (
+      <svg viewBox="0 0 56 56" className="w-12 h-12" fill="none" stroke="currentColor" strokeWidth="2.2">
+        <path d="M14 20h28a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6Z" />
+        <line x1="19" y1="28" x2="19" y2="34" strokeLinecap="round" />
+        <line x1="16" y1="31" x2="22" y2="31" strokeLinecap="round" />
+        <circle cx="35" cy="28" r="1.3" fill="currentColor" stroke="none" />
+        <circle cx="39" cy="31" r="1.3" fill="currentColor" stroke="none" />
+        <circle cx="35" cy="34" r="1.3" fill="currentColor" stroke="none" />
+        <circle cx="31" cy="31" r="1.3" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+];
+
+export default function Home() {
+  const c = useCountdown(3 * 86400 + 23 * 3600 + 19 * 60 + 56);
+  const b = useCountdown(23 * 3600 + 5 * 60 + 59);
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % heroSlides.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [paused]);
+
+  const currentSlide = heroSlides[slideIdx];
+
+  return (
+    <div>
+      {/* Hero */}
+      <section className="wrap grid lg:grid-cols-[230px_1fr] gap-8">
+        <ul className="hidden lg:flex flex-col gap-4 pt-10 pr-4 border-r border-black/20 text-[15px]">
+          {categories.map((x, i) => (
+            <li key={x} className="flex justify-between items-center">
+              <Link href={`/shop?cat=${encodeURIComponent(x)}`}>{x}</Link>
+              {i < 2 && <Chevron />}
+            </li>
+          ))}
+        </ul>
+
+        <div
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          className="mt-10 bg-black text-white rounded flex items-center justify-between gap-6 px-8 md:px-14 py-8 min-h-[344px] relative overflow-hidden"
+        >
+          <div className="z-10 max-w-[340px] shrink-0 transition-all duration-500">
+            <p className="flex items-center gap-3 mb-4 text-sm md:text-base font-medium text-white/95">
+              <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#DB4444]" />
+              <span>{currentSlide.series}</span>
+            </p>
+            <h1 className="text-3xl md:text-5xl font-semibold leading-tight tracking-wide">
+              {currentSlide.headlineLine1}
+              <br />
+              {currentSlide.headlineLine2}
+            </h1>
+            <Link
+              href={currentSlide.href}
+              className="inline-flex items-center gap-2 mt-6 underline underline-offset-8 hover:text-[#DB4444] transition"
+            >
+              Shop Now →
+            </Link>
+          </div>
+
+          <div className="relative flex-1 h-[270px] md:h-[290px] rounded-lg overflow-hidden bg-black/60 z-10">
+            <img
+              key={currentSlide.img}
+              src={currentSlide.img}
+              alt={currentSlide.alt}
+              className="w-full h-full object-cover object-center transition-opacity duration-500"
+            />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.05) 75%, rgba(0,0,0,0.45) 100%)",
+              }}
+            />
+          </div>
+
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+            {heroSlides.map((s, i) => (
+              <button
+                key={s.series}
+                type="button"
+                aria-label={s.series}
+                onClick={() => setSlideIdx(i)}
+                className={`w-3 h-3 rounded-full transition ${
+                  i === slideIdx
+                    ? "bg-[#DB4444] ring-2 ring-white scale-110"
+                    : "bg-white/50 hover:bg-white/80"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Flash sales */}
+      <section className="wrap mt-24 pb-14 border-b border-black/20">
+        <SectionTitle tag="Today's" title="Flash Sales">
+          <div className="hidden md:flex items-end gap-6 mr-auto ml-16">
+            {[
+              ["Days", c.d],
+              ["Hours", c.h],
+              ["Minutes", c.m],
+              ["Seconds", c.s],
+            ].map(([l, v], i) => (
+              <div key={l} className="flex items-end gap-4">
+                <div>
+                  <div className="text-xs font-medium">{l}</div>
+                  <div className="text-3xl font-bold">{pad(v)}</div>
+                </div>
+                {i < 3 && <span className="text-brand text-2xl pb-1">:</span>}
+              </div>
+            ))}
+          </div>
+          <ArrowBtns />
+        </SectionTitle>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          {products.slice(0, 4).map((p) => (
+            <ProductCard key={p.id} p={p} />
+          ))}
+        </div>
+        <div className="text-center mt-14">
+          <Link href="/shop" className="btn-red inline-block">
+            View All Products
+          </Link>
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="wrap mt-20 pb-16 border-b border-black/20">
+        <SectionTitle tag="Categories" title="Browse By Category">
+          <ArrowBtns />
+        </SectionTitle>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-7">
+          {cats.map((item) => (
+            <button
+              key={item.name}
+              type="button"
+              className="rounded h-[145px] border border-black/25 bg-white text-black flex flex-col items-center justify-center gap-3.5 transition hover:bg-[#DB4444] hover:text-white hover:border-[#DB4444] active:bg-white active:text-black active:border-black/25"
+            >
+              <span className="flex items-center justify-center">{item.icon}</span>
+              <span className="text-sm font-normal">{item.name}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Best selling */}
+      <section className="wrap mt-20">
+        <SectionTitle tag="This Month" title="Best Selling Products">
+          <Link href="/shop" className="btn-red !px-12 !py-3">
+            View All
+          </Link>
+        </SectionTitle>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          {products.slice(4, 8).map((p) => (
+            <ProductCard key={p.id} p={p} />
+          ))}
+        </div>
+      </section>
+
+      {/* Banner */}
+      <section className="wrap mt-20">
+        <div className="bg-black text-white rounded p-10 md:p-14 grid md:grid-cols-2 items-center min-h-[500px]">
+          <div>
+            <p className="text-green2 font-semibold mb-6">Categories</p>
+            <h2 className="text-4xl md:text-5xl font-semibold leading-snug tracking-wide">
+              Enhance Your<br />Music Experience
+            </h2>
+            <div className="flex gap-6 my-8">
+              {[
+                ["Hours", b.h],
+                ["Days", 5],
+                ["Minutes", b.m],
+                ["Seconds", b.s],
+              ].map(([l, v]) => (
+                <div
+                  key={l}
+                  className="w-16 h-16 rounded-full bg-white text-black flex flex-col items-center justify-center leading-tight"
+                >
+                  <b>{pad(v)}</b>
+                  <span className="text-[10px]">{l}</span>
+                </div>
+              ))}
+            </div>
+            <button className="bg-green2 text-white px-12 py-4 rounded">Buy Now!</button>
+          </div>
+          <div className="relative flex items-center justify-center">
+            <div
+              className="pointer-events-none absolute h-[320px] w-[480px] rounded-full bg-white/30 blur-[110px]"
+              aria-hidden="true"
+            />
+            <img
+              src="/products/music-banner.png"
+              alt="Speaker"
+              className="relative z-10 w-full max-h-[380px] object-contain"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Explore */}
+      <section className="wrap mt-20">
+        <SectionTitle tag="Our Products" title="Explore Our Products">
+          <ArrowBtns />
+        </SectionTitle>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14">
+          {products.slice(8, 16).map((p, i) => (
+            <ProductCard key={p.id} p={p} colors={i >= 4} />
+          ))}
+        </div>
+        <div className="text-center mt-14">
+          <Link href="/shop" className="btn-red inline-block">
+            View All Products
+          </Link>
+        </div>
+      </section>
+
+      {/* New arrival */}
+      <section className="wrap mt-24">
+        <SectionTitle tag="Featured" title="New Arrival" />
+        <div className="grid md:grid-cols-2 gap-8">
+          <Tile
+            className="md:row-span-2 min-h-[600px]"
+            i="/products/ps5.png"
+            t="PlayStation 5"
+            d="Black and White version of the PS5 coming out on sale."
+          />
+          <Tile
+            blend
+            i="/products/womencollection.png"
+            t="Women's Collections"
+            d="Featured woman collections that give you another vibe."
+          />
+          <div className="grid grid-cols-2 gap-8">
+            <Tile i="/products/speakers.png" t="Speakers" d="Amazon wireless speakers" />
+            <Tile i="/products/perfume.png" t="Perfume" d="GUCCI INTENSE OUD EDP" />
+          </div>
+        </div>
+      </section>
+      <Services />
+    </div>
+  );
+}
+
+function Tile({ i, t, d, className = "", blend = false }) {
+  const handleImgError = (e) => {
+    const src = e.currentTarget.getAttribute("src") || "";
+    if (src.endsWith(".png")) {
+      e.currentTarget.setAttribute("src", src.replace(/\.png$/, ".svg"));
+    }
+  };
+
+  return (
+    <div
+      className={`bg-black text-white rounded relative flex items-end p-8 min-h-[284px] overflow-hidden ${className}`}
+    >
+      {blend ? (
+        <>
+          <img
+            src={i}
+            alt={t}
+            onError={handleImgError}
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-90"
+            style={{
+              WebkitMaskImage:
+                "radial-gradient(ellipse 72% 76% at 62% 52%, #000 38%, rgba(0,0,0,0.55) 68%, transparent 100%)",
+              maskImage:
+                "radial-gradient(ellipse 72% 76% at 62% 52%, #000 38%, rgba(0,0,0,0.55) 68%, transparent 100%)",
+            }}
+          />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.15) 75%, rgba(0,0,0,0.7) 100%), linear-gradient(180deg, rgba(0,0,0,0.75) 0%, transparent 25%, transparent 78%, rgba(0,0,0,0.85) 100%)",
+            }}
+          />
+        </>
+      ) : (
+        <img
+          src={i}
+          alt={t}
+          onError={handleImgError}
+          className="absolute inset-0 m-auto max-h-[75%] max-w-[75%] object-contain"
+        />
+      )}
+      <div className="relative z-10 max-w-[242px]">
+        <h3 className="text-2xl font-semibold mb-2">{t}</h3>
+        <p className="text-sm mb-3">{d}</p>
+        <Link href="/shop" className="font-medium underline underline-offset-4">
+          Shop Now
+        </Link>
+      </div>
+    </div>
+  );
+}

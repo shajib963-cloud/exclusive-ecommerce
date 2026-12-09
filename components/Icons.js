@@ -1,0 +1,13 @@
+const base = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" };
+export const Heart = ({ s = 24, fill }) => (<svg width={s} height={s} viewBox="0 0 24 24" {...base} fill={fill ? "#DB4444" : "none"} stroke={fill ? "#DB4444" : "currentColor"}><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z" /></svg>);
+export const Cart = ({ s = 24 }) => (<svg width={s} height={s} viewBox="0 0 24 24" {...base}><circle cx="9" cy="20" r="1.2" /><circle cx="18" cy="20" r="1.2" /><path d="M2 3h3l2.5 12h11L21 7H6" /></svg>);
+export const User = ({ s = 24 }) => (<svg width={s} height={s} viewBox="0 0 24 24" {...base}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>);
+export const Search = ({ s = 22 }) => (<svg width={s} height={s} viewBox="0 0 24 24" {...base}><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>);
+export const Eye = ({ s = 20 }) => (<svg width={s} height={s} viewBox="0 0 24 24" {...base}><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>);
+export const Trash = ({ s = 20 }) => (<svg width={s} height={s} viewBox="0 0 24 24" {...base}><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></svg>);
+export const Send = ({ s = 24 }) => (<svg width={s} height={s} viewBox="0 0 24 24" {...base}><path d="M3 3l18 9-18 9 3-9-3-9zM6 12h15" /></svg>);
+export const Arrow = ({ s = 20, dir = "right" }) => (<svg width={s} height={s} viewBox="0 0 24 24" {...base} style={{ transform: dir === "left" ? "rotate(180deg)" : "none" }}><path d="M5 12h14M13 6l6 6-6 6" /></svg>);
+export const Chevron = ({ s = 14, dir = "right" }) => (<svg width={s} height={s} viewBox="0 0 24 24" {...base} style={{ transform: dir === "down" ? "rotate(90deg)" : "none" }}><path d="M9 5l7 7-7 7" /></svg>);
+export const Star = ({ on = true }) => (<svg width="16" height="16" viewBox="0 0 24 24" fill={on ? "#FFAD33" : "#BFBFBF"}><path d="M12 2l3 7 7 .6-5.3 4.7L18.2 22 12 18l-6.2 4 1.5-7.7L2 9.6 9 9z" /></svg>);
+export const Stars = ({ n = 5 }) => (<span className="flex">{[1, 2, 3, 4, 5].map((i) => <Star key={i} on={i <= Math.round(n)} />)}</span>);
+export const Circle = ({ children, dark = true }) => (<span className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-black/30 p-2"><span className={`w-14 h-14 rounded-full flex items-center justify-center text-2xl ${dark ? "bg-black text-white" : "bg-white text-black"}`}>{children}</span></span>);

@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { @apply font-poppins text-black bg-white; }
+@layer components {
+  .btn-red { @apply bg-brand text-white px-12 py-4 rounded hover:opacity-90 transition; }
+  .btn-outline { @apply border border-black/50 px-12 py-4 rounded hover:bg-black hover:text-white transition; }
+  .input-soft { @apply bg-soft rounded px-4 py-3 w-full outline-none focus:ring-1 focus:ring-brand; }
+  .input-line { @apply border-b border-black/40 py-2 w-full outline-none focus:border-brand bg-transparent; }
+  .wrap { @apply max-w-page mx-auto px-4; }
+}
