@@ -27,7 +27,7 @@ const heroSlides = [
     series: "iPhone 18 Series",
     headlineLine1: "Apple Event",
     headlineLine2: "Live Showcase",
-    img: "/products/Apple-event.png",
+    img: "/products/apple-event.png",
     alt: "Apple Event iPhone 18 Series",
     href: "/shop?cat=Electronics",
   },
@@ -35,7 +35,7 @@ const heroSlides = [
     series: "iPhone 18",
     headlineLine1: "Introducing the",
     headlineLine2: "New iPhone 18",
-    img: "/products/introducing-the-new-iphone-18.png",
+    img: "/products/Introducing-the-new-iPhone-18.png",
     alt: "Introducing the new iPhone 18",
     href: "/shop?cat=Electronics",
   },
@@ -43,7 +43,7 @@ const heroSlides = [
     series: "iPhone 18 Pro",
     headlineLine1: "iPhone 18 Pro",
     headlineLine2: "Next-Gen Power",
-    img: "/products/iphone18pro.png",
+    img: "/products/iPhone18Pro.png",
     alt: "iPhone 18 Pro",
     href: "/shop?cat=Electronics",
   },
@@ -158,43 +158,41 @@ export default function Home() {
 
         <div
           onMouseEnter={() => setPaused(true)}
-onMouseLeave={() => setPaused(false)}
-className="mt-10 bg-black text-white rounded flex flex-col md:flex-row items-center justify-between gap-6 px-8 md:px-14 py-8 min-h-[344px] relative overflow-hidden"
->
-  <div className="z-10 max-w-[340px] shrink-0 transition-all duration-500">
-    <p className="flex items-center gap-3 mb-4 text-sm md:text-base font-medium text-white/95">
-      <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#DB4444]" />
-      <span>{currentSlide.series}</span>
-    </p>
-    <h1 className="text-3xl md:text-5xl font-semibold leading-tight tracking-wide">
-      {currentSlide.headlineLine1}
-      <br />
-      {currentSlide.headlineLine2}
-    </h1>
-    <Link
-      href={currentSlide.href}
-      className="inline-flex items-center gap-2 mt-6 underline underline-offset-8 hover:text-[#DB4444] transition"
-    >
-      Shop Now →
-    </Link>
-  </div>
+          onMouseLeave={() => setPaused(false)}
+          className="mt-10 bg-black text-white rounded flex flex-col md:flex-row items-center justify-between gap-6 px-8 md:px-14 py-8 min-h-[344px] relative overflow-hidden"
+        >
+          <div className="z-10 max-w-[340px] shrink-0 transition-all duration-500">
+            <p className="flex items-center gap-3 mb-4 text-sm md:text-base font-medium text-white/95">
+              <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#DB4444]" />
+              <span>{currentSlide.series}</span>
+            </p>
+            <h1 className="text-3xl md:text-5xl font-semibold leading-tight tracking-wide">
+              {currentSlide.headlineLine1}
+              <br />
+              {currentSlide.headlineLine2}
+            </h1>
+            <Link
+              href={currentSlide.href}
+              className="inline-flex items-center gap-2 mt-6 underline underline-offset-8 hover:text-[#DB4444] transition"
+            >
+              Shop Now →
+            </Link>
+          </div>
 
-  <div className="relative w-full md:flex-1 h-[270px] md:h-[290px] rounded-lg overflow-hidden bg-black/60 z-10">
-    {currentSlide.img && (
-      <img
-        key={currentSlide.img}
-        src={currentSlide.img}
-        alt={currentSlide.alt || currentSlide.headlineLine1 || "iPhone 18"}
-        className="w-full h-full object-contain object-center transition-opacity duration-500"
-      />
-    )}
-    <div
-      className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-transparent"
-    />
-  </div>
+          <div className="relative w-full md:flex-1 h-[270px] md:h-[290px] rounded-lg overflow-hidden bg-black/60 z-10">
+            {currentSlide.img && (
+              <img
+                key={currentSlide.img}
+                src={currentSlide.img}
+                alt={currentSlide.alt || currentSlide.headlineLine1 || "iPhone 18"}
+                className="w-full h-full object-contain object-center transition-opacity duration-500"
+              />
+            )}
+            <div
+              className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.05) 75%, rgba(0,0,0,0.45) 100%)",
+                  "linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.05) 75%, rgba(0,0,0,0.35) 100%)",
               }}
             />
           </div>
