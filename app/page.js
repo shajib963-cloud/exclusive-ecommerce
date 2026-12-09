@@ -51,7 +51,7 @@ const heroSlides = [
     series: "iPhone 18 Pro Camera",
     headlineLine1: "Pro Camera",
     headlineLine2: "Major Upgrade",
-    img: "/products/iphone-18-pro-camera-upgrade.png",
+    img: "/products/iPhone-18-Pro-camera-upgrade.png",
     alt: "iPhone 18 Pro Camera Upgrade",
     href: "/shop?cat=Electronics",
   },
@@ -179,22 +179,15 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="relative w-full md:flex-1 h-[270px] md:h-[290px] rounded-lg overflow-hidden bg-black/60 z-10">
+          <div className="relative w-full md:flex-1 h-[260px] md:h-[300px] flex items-center justify-center z-10">
             {currentSlide.img && (
               <img
                 key={currentSlide.img}
                 src={currentSlide.img}
                 alt={currentSlide.alt || currentSlide.headlineLine1 || "iPhone 18"}
-                className="w-full h-full object-contain object-center transition-opacity duration-500"
+                className="max-h-full max-w-full w-auto h-auto object-contain object-center transition-opacity duration-500"
               />
             )}
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.05) 75%, rgba(0,0,0,0.35) 100%)",
-              }}
-            />
           </div>
 
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 z-20">

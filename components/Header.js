@@ -19,7 +19,7 @@ export default function Navbar() {
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-const [cartCount, setCartCount] = useState(0);
+  const [cartCount, setCartCount] = useState(0);
 
   useEffect(() => {
     const syncCart = () => {
@@ -34,7 +34,7 @@ const [cartCount, setCartCount] = useState(0);
       window.removeEventListener("storage", syncCart);
     };
   }, []);
-  
+
   useEffect(() => {
     const currentPhrase = TYPING_PHRASES[phraseIndex];
 
@@ -211,9 +211,9 @@ const [cartCount, setCartCount] = useState(0);
                 strokeLinejoin="round"
               />
             </svg>
-           <span className="absolute -top-2 -right-2.5 bg-[#DB4444] text-white text-[10px] font-medium w-4 h-4 rounded-full flex items-center justify-center">
-  {cartCount}
-</span>
+            <span className="absolute -top-2 -right-2.5 bg-[#DB4444] text-white text-[10px] font-medium w-4 h-4 rounded-full flex items-center justify-center">
+              {cartCount}
+            </span>
           </Link>
 
           <Link
