@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { products, categories } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
-import SectionTitle, { ArrowBtns } from "@/components/SectionTitle";
+import SectionTitle from "@/components/SectionTitle";
 import Services from "@/components/Services";
 import { Chevron } from "@/components/Icons";
 
@@ -21,6 +21,19 @@ function useCountdown(seconds) {
   };
 }
 const pad = (n) => String(n).padStart(2, "0");
+
+const musicBannerSpeakerProduct = {
+  id: "music-banner-boombox-speaker",
+  title: "JBL Portable Wireless Speaker",
+  name: "JBL Portable Wireless Speaker",
+  price: 350,
+  oldPrice: 420,
+  category: "Electronics",
+  image: "/products/music-banner.png",
+  img: "/products/music-banner.png",
+  rating: 4.9,
+  reviews: 128,
+};
 
 const heroSlides = [
   {
@@ -51,7 +64,7 @@ const heroSlides = [
     series: "iPhone 18 Pro Camera",
     headlineLine1: "Pro Camera",
     headlineLine2: "Major Upgrade",
-    img: "/products/iPhone-18-Pro-camera-upgrade.png",
+    img: "/products/iphone-18-pro-camera-upgrade.png",
     alt: "iPhone 18 Pro Camera Upgrade",
     href: "/shop?cat=Electronics",
   },
@@ -127,19 +140,172 @@ const cats = [
   },
 ];
 
+function SliderArrows({ onPrev, onNext }) {
+  return (
+    <div className="flex items-center gap-2.5">
+      <button
+        type="button"
+        onClick={onPrev}
+        aria-label="Previous items"
+        className="w-10 h-10 rounded-full bg-[#F5F5F5] text-black flex items-center justify-center hover:bg-[#DB4444] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
+      >
+        <span className="text-base leading-none">←</span>
+      </button>
+      <button
+        type="button"
+        onClick={onNext}
+        aria-label="Next items"
+        className="w-10 h-10 rounded-full bg-[#F5F5F5] text-black flex items-center justify-center hover:bg-[#DB4444] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
+      >
+        <span className="text-base leading-none">→</span>
+      </button>
+    </div>
+  );
+}
+
 export default function Home() {
   const c = useCountdown(3 * 86400 + 23 * 3600 + 19 * 60 + 56);
   const b = useCountdown(23 * 3600 + 5 * 60 + 59);
   const [slideIdx, setSlideIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [isHolding, setIsHolding] = useState(false);
+  const [flashStart, setFlashStart] = useState(0);
+  const [catStart, setCatStart] = useState(0);
+  const [exploreTopStart, setExploreTopStart] = useState(0);
+  const [exploreBottomStart, setExploreBottomStart] = useState(4);
+
+  const heroBoxRef = useRef(null);
+  const pointerStartX = useRef(null);
+  const hasSwipedInGesture = useRef(false);
+  const draggedDistance = useRef(0);
+
+  const goNext = () => {
+    setSlideIdx((prev) => (prev + 1) % heroSlides.length);
+  };
+
+  const goPrev = () => {
+    setSlideIdx((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
+  };
+
+  const flashVisibleCount = Math.min(4, products.length);
+  const flashProducts =
+    products.length > 0
+      ? Array.from({ length: flashVisibleCount }, (_, idx) => {
+          return products[(flashStart + idx) % products.length];
+        })
+      : [];
+
+  const handleFlashPrev = () => {
+    if (products.length <= 1) return;
+    setFlashStart((prev) => (prev - 1 + products.length) % products.length);
+  };
+
+  const handleFlashNext = () => {
+    if (products.length <= 1) return;
+    setFlashStart((prev) => (prev + 1) % products.length);
+  };
+
+  const orderedCats =
+    cats.length > 0
+      ? Array.from({ length: cats.length }, (_, idx) => {
+          return cats[(catStart + idx) % cats.length];
+        })
+      : [];
+
+  const handleCatPrev = () => {
+    if (cats.length <= 1) return;
+    setCatStart((prev) => (prev - 1 + cats.length) % cats.length);
+  };
+
+  const handleCatNext = () => {
+    if (cats.length <= 1) return;
+    setCatStart((prev) => (prev + 1) % cats.length);
+  };
+
+  const explorePool =
+    products.length > 8
+      ? [...products.slice(8), musicBannerSpeakerProduct]
+      : [...products, musicBannerSpeakerProduct];
+
+  const topRowCount = Math.min(4, explorePool.length);
+  const bottomRowCount = Math.min(4, explorePool.length);
+
+  const exploreTopRow =
+    explorePool.length > 0
+      ? Array.from({ length: topRowCount }, (_, idx) => {
+          return explorePool[(exploreTopStart + idx) % explorePool.length];
+        })
+      : [];
+
+  const exploreBottomRow =
+    explorePool.length > 0
+      ? Array.from({ length: bottomRowCount }, (_, idx) => {
+          return explorePool[(exploreBottomStart + idx) % explorePool.length];
+        })
+      : [];
+
+  const handleExploreTopPrev = () => {
+    if (explorePool.length <= 1) return;
+    setExploreTopStart((prev) => (prev - 1 + explorePool.length) % explorePool.length);
+  };
+
+  const handleExploreTopNext = () => {
+    if (explorePool.length <= 1) return;
+    setExploreTopStart((prev) => (prev + 1) % explorePool.length);
+  };
+
+  const handleExploreBottomPrev = () => {
+    if (explorePool.length <= 1) return;
+    setExploreBottomStart((prev) => (prev - 1 + explorePool.length) % explorePool.length);
+  };
+
+  const handleExploreBottomNext = () => {
+    if (explorePool.length <= 1) return;
+    setExploreBottomStart((prev) => (prev + 1) % explorePool.length);
+  };
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || isHolding) return;
     const timer = setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % heroSlides.length);
+      goNext();
     }, 3200);
     return () => clearInterval(timer);
-  }, [paused]);
+  }, [paused, isHolding]);
+
+  const handlePointerDown = (e) => {
+    if (e.target.closest("a, button")) return;
+    setIsHolding(true);
+    pointerStartX.current = e.clientX;
+    hasSwipedInGesture.current = false;
+    draggedDistance.current = 0;
+  };
+
+  const handlePointerMove = (e) => {
+    if (!isHolding || pointerStartX.current === null || hasSwipedInGesture.current) {
+      return;
+    }
+
+    const totalDelta = e.clientX - pointerStartX.current;
+    draggedDistance.current = Math.abs(totalDelta);
+
+    const swipeThreshold = 50;
+    if (totalDelta <= -swipeThreshold) {
+      hasSwipedInGesture.current = true;
+      goNext();
+    } else if (totalDelta >= swipeThreshold) {
+      hasSwipedInGesture.current = true;
+      goPrev();
+    }
+  };
+
+  const endHold = () => {
+    setIsHolding(false);
+    pointerStartX.current = null;
+    hasSwipedInGesture.current = false;
+    setTimeout(() => {
+      draggedDistance.current = 0;
+    }, 50);
+  };
 
   const currentSlide = heroSlides[slideIdx];
 
@@ -147,21 +313,42 @@ export default function Home() {
     <div>
       {/* Hero */}
       <section className="wrap grid lg:grid-cols-[230px_1fr] gap-8">
-        <ul className="hidden lg:flex flex-col gap-4 pt-10 pr-4 border-r border-black/20 text-[15px]">
+        <ul className="hidden lg:flex flex-col gap-2 pt-9 pr-4 border-r border-black/15 text-[15px]">
           {categories.map((x, i) => (
-            <li key={x} className="flex justify-between items-center">
-              <Link href={`/shop?cat=${encodeURIComponent(x)}`}>{x}</Link>
-              {i < 2 && <Chevron />}
+            <li key={x}>
+              <Link
+                href={`/shop?cat=${encodeURIComponent(x)}`}
+                className="group flex justify-between items-center py-1.5 px-2.5 -mx-2.5 rounded-md text-black/85 hover:text-[#DB4444] hover:bg-[#DB4444]/8 transition-all duration-200"
+              >
+                <span className="transition-transform duration-200 group-hover:translate-x-1">
+                  {x}
+                </span>
+                {i < 2 && (
+                  <span className="text-black/60 group-hover:text-[#DB4444] group-hover:translate-x-1 transition-all duration-200">
+                    <Chevron />
+                  </span>
+                )}
+              </Link>
             </li>
           ))}
         </ul>
 
         <div
+          ref={heroBoxRef}
           onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          className="mt-10 bg-black text-white rounded flex flex-col md:flex-row items-center justify-between gap-6 px-8 md:px-14 py-8 min-h-[344px] relative overflow-hidden"
+          onMouseLeave={() => {
+            setPaused(false);
+            if (isHolding) endHold();
+          }}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={endHold}
+          onPointerCancel={endHold}
+          className={`mt-10 bg-black text-white rounded flex flex-col md:flex-row items-center justify-between gap-6 px-8 md:px-14 py-8 min-h-[344px] relative overflow-hidden select-none touch-pan-y ${
+            isHolding ? "cursor-grabbing" : "cursor-grab"
+          }`}
         >
-          <div className="z-10 max-w-[340px] shrink-0 transition-all duration-500">
+          <div className="z-10 max-w-[340px] shrink-0 transition-all duration-300">
             <p className="flex items-center gap-3 mb-4 text-sm md:text-base font-medium text-white/95">
               <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#DB4444]" />
               <span>{currentSlide.series}</span>
@@ -173,6 +360,10 @@ export default function Home() {
             </h1>
             <Link
               href={currentSlide.href}
+              onClick={(e) => {
+                if (draggedDistance.current > 8) e.preventDefault();
+              }}
+              draggable={false}
               className="inline-flex items-center gap-2 mt-6 underline underline-offset-8 hover:text-[#DB4444] transition"
             >
               Shop Now →
@@ -185,7 +376,8 @@ export default function Home() {
                 key={currentSlide.img}
                 src={currentSlide.img}
                 alt={currentSlide.alt || currentSlide.headlineLine1 || "iPhone 18"}
-                className="max-h-full max-w-full w-auto h-auto object-contain object-center transition-opacity duration-500"
+                draggable={false}
+                className="max-h-full max-w-full w-auto h-auto object-contain object-center transition-all duration-300 pointer-events-none"
               />
             )}
           </div>
@@ -227,11 +419,14 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <ArrowBtns />
+          <SliderArrows onPrev={handleFlashPrev} onNext={handleFlashNext} />
         </SectionTitle>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-          {products.slice(0, 4).map((p) => (
-            <ProductCard key={p.id} p={p} />
+        <div
+          key={flashStart}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-8 transition-all duration-300"
+        >
+          {flashProducts.map((p, idx) => (
+            <ProductCard key={`${p.id}-${flashStart}-${idx}`} p={p} />
           ))}
         </div>
         <div className="text-center mt-14">
@@ -244,18 +439,21 @@ export default function Home() {
       {/* Categories */}
       <section className="wrap mt-20 pb-16 border-b border-black/20">
         <SectionTitle tag="Categories" title="Browse By Category">
-          <ArrowBtns />
+          <SliderArrows onPrev={handleCatPrev} onNext={handleCatNext} />
         </SectionTitle>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-7">
-          {cats.map((item) => (
-            <button
+        <div
+          key={catStart}
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-7 transition-all duration-300"
+        >
+          {orderedCats.map((item) => (
+            <Link
               key={item.name}
-              type="button"
+              href={`/shop?cat=${encodeURIComponent(item.name)}`}
               className="rounded h-[145px] border border-black/25 bg-white text-black flex flex-col items-center justify-center gap-3.5 transition hover:bg-[#DB4444] hover:text-white hover:border-[#DB4444] active:bg-white active:text-black active:border-black/25"
             >
               <span className="flex items-center justify-center">{item.icon}</span>
               <span className="text-sm font-normal">{item.name}</span>
-            </button>
+            </Link>
           ))}
         </div>
       </section>
@@ -298,7 +496,12 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <button className="bg-green2 text-white px-12 py-4 rounded">Buy Now!</button>
+            <Link
+              href="/shop?cat=Electronics"
+              className="inline-block bg-green2 text-white px-12 py-4 rounded hover:opacity-90 transition"
+            >
+              Buy Now!
+            </Link>
           </div>
           <div className="relative flex items-center justify-center">
             <div
@@ -306,8 +509,8 @@ export default function Home() {
               aria-hidden="true"
             />
             <img
-              src="/products/music-banner.png"
-              alt="Speaker"
+              src={musicBannerSpeakerProduct.img}
+              alt={musicBannerSpeakerProduct.name}
               className="relative z-10 w-full max-h-[380px] object-contain"
             />
           </div>
@@ -317,13 +520,34 @@ export default function Home() {
       {/* Explore */}
       <section className="wrap mt-20">
         <SectionTitle tag="Our Products" title="Explore Our Products">
-          <ArrowBtns />
+          <SliderArrows onPrev={handleExploreTopPrev} onNext={handleExploreTopNext} />
         </SectionTitle>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14">
-          {products.slice(8, 16).map((p, i) => (
-            <ProductCard key={p.id} p={p} colors={i >= 4} />
+
+        <div
+          key={exploreTopStart}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-8 transition-all duration-300"
+        >
+          {exploreTopRow.map((p, i) => (
+            <ProductCard key={`${p.id}-top-${exploreTopStart}-${i}`} p={p} colors={false} />
           ))}
         </div>
+
+        <div className="mt-12">
+          <div className="flex items-center justify-between mb-6">
+            <span className="text-sm font-medium text-black/60">Featured Selection</span>
+            <SliderArrows onPrev={handleExploreBottomPrev} onNext={handleExploreBottomNext} />
+          </div>
+
+          <div
+            key={exploreBottomStart}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-8 transition-all duration-300"
+          >
+            {exploreBottomRow.map((p, i) => (
+              <ProductCard key={`${p.id}-bottom-${exploreBottomStart}-${i}`} p={p} colors={true} />
+            ))}
+          </div>
+        </div>
+
         <div className="text-center mt-14">
           <Link href="/shop" className="btn-red inline-block">
             View All Products
@@ -340,16 +564,28 @@ export default function Home() {
             i="/products/ps5.png"
             t="PlayStation 5"
             d="Black and White version of the PS5 coming out on sale."
+            category="Electronics"
           />
           <Tile
             blend
             i="/products/womencollection.png"
             t="Women's Collections"
             d="Featured woman collections that give you another vibe."
+            category="Woman's Fashion"
           />
           <div className="grid grid-cols-2 gap-8">
-            <Tile i="/products/speakers.png" t="Speakers" d="Amazon wireless speakers" />
-            <Tile i="/products/perfume.png" t="Perfume" d="GUCCI INTENSE OUD EDP" />
+            <Tile
+              i="/products/speakers.png"
+              t="Speakers"
+              d="Amazon wireless speakers"
+              category="Electronics"
+            />
+            <Tile
+              i="/products/perfume.png"
+              t="Perfume"
+              d="GUCCI INTENSE OUD EDP"
+              category="Health & Beauty"
+            />
           </div>
         </div>
       </section>
@@ -358,7 +594,11 @@ export default function Home() {
   );
 }
 
-function Tile({ i, t, d, className = "", blend = false }) {
+function Tile({ i, t, d, category = "", className = "", blend = false }) {
+  const targetHref = category
+    ? `/shop?cat=${encodeURIComponent(category)}`
+    : "/shop";
+
   const handleImgError = (e) => {
     const src = e.currentTarget.getAttribute("src") || "";
     if (src.endsWith(".png")) {
@@ -368,15 +608,20 @@ function Tile({ i, t, d, className = "", blend = false }) {
 
   return (
     <div
-      className={`bg-black text-white rounded relative flex items-end p-8 min-h-[284px] overflow-hidden ${className}`}
+      className={`group bg-black text-white rounded relative flex items-end p-8 min-h-[284px] overflow-hidden ${className}`}
     >
+      <Link
+        href={targetHref}
+        aria-label={`${t} - ${category || "Shop"}`}
+        className="absolute inset-0 z-10"
+      />
       {blend ? (
         <>
           <img
             src={i}
             alt={t}
             onError={handleImgError}
-            className="absolute inset-0 h-full w-full object-cover object-center opacity-90"
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-90 transition-transform duration-500 group-hover:scale-105 pointer-events-none"
             style={{
               WebkitMaskImage:
                 "radial-gradient(ellipse 72% 76% at 62% 52%, #000 38%, rgba(0,0,0,0.55) 68%, transparent 100%)",
@@ -397,13 +642,16 @@ function Tile({ i, t, d, className = "", blend = false }) {
           src={i}
           alt={t}
           onError={handleImgError}
-          className="absolute inset-0 m-auto max-h-[75%] max-w-[75%] object-contain"
+          className="absolute inset-0 m-auto max-h-[75%] max-w-[75%] object-contain transition-transform duration-500 group-hover:scale-105 pointer-events-none"
         />
       )}
-      <div className="relative z-10 max-w-[242px]">
+      <div className="relative z-20 max-w-[242px] pointer-events-none">
         <h3 className="text-2xl font-semibold mb-2">{t}</h3>
         <p className="text-sm mb-3">{d}</p>
-        <Link href="/shop" className="font-medium underline underline-offset-4">
+        <Link
+          href={targetHref}
+          className="pointer-events-auto inline-block font-medium underline underline-offset-4 hover:text-[#DB4444] transition"
+        >
           Shop Now
         </Link>
       </div>

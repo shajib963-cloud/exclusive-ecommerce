@@ -38,12 +38,24 @@ function useCountdown(seconds) {
     };
 }
 const pad = (n)=>String(n).padStart(2, "0");
+const musicBannerSpeakerProduct = {
+    id: "music-banner-boombox-speaker",
+    title: "JBL Portable Wireless Speaker",
+    name: "JBL Portable Wireless Speaker",
+    price: 350,
+    oldPrice: 420,
+    category: "Electronics",
+    image: "/products/music-banner.png",
+    img: "/products/music-banner.png",
+    rating: 4.9,
+    reviews: 128
+};
 const heroSlides = [
     {
         series: "iPhone 18 Series",
         headlineLine1: "Apple Event",
         headlineLine2: "Live Showcase",
-        img: "/products/Apple-event.png",
+        img: "/products/apple-event.png",
         alt: "Apple Event iPhone 18 Series",
         href: "/shop?cat=Electronics"
     },
@@ -51,7 +63,7 @@ const heroSlides = [
         series: "iPhone 18",
         headlineLine1: "Introducing the",
         headlineLine2: "New iPhone 18",
-        img: "/products/introducing-the-new-iphone-18.png",
+        img: "/products/Introducing-the-new-iPhone-18.png",
         alt: "Introducing the new iPhone 18",
         href: "/shop?cat=Electronics"
     },
@@ -59,7 +71,7 @@ const heroSlides = [
         series: "iPhone 18 Pro",
         headlineLine1: "iPhone 18 Pro",
         headlineLine2: "Next-Gen Power",
-        img: "/products/iphone18pro.png",
+        img: "/products/iPhone18Pro.png",
         alt: "iPhone 18 Pro",
         href: "/shop?cat=Electronics"
     },
@@ -90,7 +102,7 @@ const cats = [
                     rx: "4"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 65,
+                    lineNumber: 78,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
@@ -101,7 +113,7 @@ const cats = [
                     strokeLinecap: "round"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 66,
+                    lineNumber: 79,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -112,13 +124,13 @@ const cats = [
                     stroke: "none"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 67,
+                    lineNumber: 80,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/app/page.js",
-            lineNumber: 64,
+            lineNumber: 77,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
     },
@@ -139,7 +151,7 @@ const cats = [
                     rx: "3"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 75,
+                    lineNumber: 88,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
@@ -150,7 +162,7 @@ const cats = [
                     strokeLinecap: "round"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 76,
+                    lineNumber: 89,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
@@ -160,13 +172,13 @@ const cats = [
                     y2: "45"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 77,
+                    lineNumber: 90,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/app/page.js",
-            lineNumber: 74,
+            lineNumber: 87,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
     },
@@ -187,21 +199,21 @@ const cats = [
                     rx: "6"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 85,
+                    lineNumber: 98,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                     d: "M22 15V9h12v6"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 86,
+                    lineNumber: 99,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                     d: "M22 41v6h12v-6"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 87,
+                    lineNumber: 100,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
@@ -212,7 +224,7 @@ const cats = [
                     strokeLinecap: "round"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 88,
+                    lineNumber: 101,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
@@ -223,7 +235,7 @@ const cats = [
                     strokeLinecap: "round"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 89,
+                    lineNumber: 102,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
@@ -234,13 +246,13 @@ const cats = [
                     strokeLinecap: "round"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 90,
+                    lineNumber: 103,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/app/page.js",
-            lineNumber: 84,
+            lineNumber: 97,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
     },
@@ -257,7 +269,7 @@ const cats = [
                     d: "M10 21a4 4 0 0 1 4-4h5l3-4h12l3 4h5a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V21Z"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 98,
+                    lineNumber: 111,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -266,7 +278,7 @@ const cats = [
                     r: "7"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 99,
+                    lineNumber: 112,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -277,13 +289,13 @@ const cats = [
                     stroke: "none"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 100,
+                    lineNumber: 113,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/app/page.js",
-            lineNumber: 97,
+            lineNumber: 110,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
     },
@@ -300,7 +312,7 @@ const cats = [
                     d: "M12 31v-3a16 16 0 0 1 32 0v3"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 108,
+                    lineNumber: 121,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -311,7 +323,7 @@ const cats = [
                     rx: "3"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 109,
+                    lineNumber: 122,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -322,13 +334,13 @@ const cats = [
                     rx: "3"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 110,
+                    lineNumber: 123,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/app/page.js",
-            lineNumber: 107,
+            lineNumber: 120,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
     },
@@ -345,7 +357,7 @@ const cats = [
                     d: "M14 20h28a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6Z"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 118,
+                    lineNumber: 131,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
@@ -356,7 +368,7 @@ const cats = [
                     strokeLinecap: "round"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 119,
+                    lineNumber: 132,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
@@ -367,7 +379,7 @@ const cats = [
                     strokeLinecap: "round"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 120,
+                    lineNumber: 133,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -378,7 +390,7 @@ const cats = [
                     stroke: "none"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 121,
+                    lineNumber: 134,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -389,7 +401,7 @@ const cats = [
                     stroke: "none"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 122,
+                    lineNumber: 135,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -400,7 +412,7 @@ const cats = [
                     stroke: "none"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 123,
+                    lineNumber: 136,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -411,31 +423,186 @@ const cats = [
                     stroke: "none"
                 }, void 0, false, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 124,
+                    lineNumber: 137,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/app/page.js",
-            lineNumber: 117,
+            lineNumber: 130,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
     }
 ];
+function SliderArrows({ onPrev, onNext }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "flex items-center gap-2.5",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                type: "button",
+                onClick: onPrev,
+                "aria-label": "Previous items",
+                className: "w-10 h-10 rounded-full bg-[#F5F5F5] text-black flex items-center justify-center hover:bg-[#DB4444] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                    className: "text-base leading-none",
+                    children: "←"
+                }, void 0, false, {
+                    fileName: "[project]/app/page.js",
+                    lineNumber: 152,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/app/page.js",
+                lineNumber: 146,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                type: "button",
+                onClick: onNext,
+                "aria-label": "Next items",
+                className: "w-10 h-10 rounded-full bg-[#F5F5F5] text-black flex items-center justify-center hover:bg-[#DB4444] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                    className: "text-base leading-none",
+                    children: "→"
+                }, void 0, false, {
+                    fileName: "[project]/app/page.js",
+                    lineNumber: 160,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/app/page.js",
+                lineNumber: 154,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/app/page.js",
+        lineNumber: 145,
+        columnNumber: 5
+    }, this);
+}
 function Home() {
     const c = useCountdown(3 * 86400 + 23 * 3600 + 19 * 60 + 56);
     const b = useCountdown(23 * 3600 + 5 * 60 + 59);
     const [slideIdx, setSlideIdx] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
     const [paused, setPaused] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [isHolding, setIsHolding] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [flashStart, setFlashStart] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
+    const [catStart, setCatStart] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
+    const [exploreTopStart, setExploreTopStart] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
+    const [exploreBottomStart, setExploreBottomStart] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(4);
+    const heroBoxRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const pointerStartX = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const hasSwipedInGesture = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(false);
+    const draggedDistance = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(0);
+    const goNext = ()=>{
+        setSlideIdx((prev)=>(prev + 1) % heroSlides.length);
+    };
+    const goPrev = ()=>{
+        setSlideIdx((prev)=>(prev - 1 + heroSlides.length) % heroSlides.length);
+    };
+    const flashVisibleCount = Math.min(4, __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["products"].length);
+    const flashProducts = __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["products"].length > 0 ? Array.from({
+        length: flashVisibleCount
+    }, (_, idx)=>{
+        return __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["products"][(flashStart + idx) % __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["products"].length];
+    }) : [];
+    const handleFlashPrev = ()=>{
+        if (__TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["products"].length <= 1) return;
+        setFlashStart((prev)=>(prev - 1 + __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["products"].length) % __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["products"].length);
+    };
+    const handleFlashNext = ()=>{
+        if (__TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["products"].length <= 1) return;
+        setFlashStart((prev)=>(prev + 1) % __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["products"].length);
+    };
+    const orderedCats = cats.length > 0 ? Array.from({
+        length: cats.length
+    }, (_, idx)=>{
+        return cats[(catStart + idx) % cats.length];
+    }) : [];
+    const handleCatPrev = ()=>{
+        if (cats.length <= 1) return;
+        setCatStart((prev)=>(prev - 1 + cats.length) % cats.length);
+    };
+    const handleCatNext = ()=>{
+        if (cats.length <= 1) return;
+        setCatStart((prev)=>(prev + 1) % cats.length);
+    };
+    const explorePool = __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["products"].length > 8 ? [
+        ...__TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["products"].slice(8),
+        musicBannerSpeakerProduct
+    ] : [
+        ...__TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["products"],
+        musicBannerSpeakerProduct
+    ];
+    const topRowCount = Math.min(4, explorePool.length);
+    const bottomRowCount = Math.min(4, explorePool.length);
+    const exploreTopRow = explorePool.length > 0 ? Array.from({
+        length: topRowCount
+    }, (_, idx)=>{
+        return explorePool[(exploreTopStart + idx) % explorePool.length];
+    }) : [];
+    const exploreBottomRow = explorePool.length > 0 ? Array.from({
+        length: bottomRowCount
+    }, (_, idx)=>{
+        return explorePool[(exploreBottomStart + idx) % explorePool.length];
+    }) : [];
+    const handleExploreTopPrev = ()=>{
+        if (explorePool.length <= 1) return;
+        setExploreTopStart((prev)=>(prev - 1 + explorePool.length) % explorePool.length);
+    };
+    const handleExploreTopNext = ()=>{
+        if (explorePool.length <= 1) return;
+        setExploreTopStart((prev)=>(prev + 1) % explorePool.length);
+    };
+    const handleExploreBottomPrev = ()=>{
+        if (explorePool.length <= 1) return;
+        setExploreBottomStart((prev)=>(prev - 1 + explorePool.length) % explorePool.length);
+    };
+    const handleExploreBottomNext = ()=>{
+        if (explorePool.length <= 1) return;
+        setExploreBottomStart((prev)=>(prev + 1) % explorePool.length);
+    };
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
-        if (paused) return;
+        if (paused || isHolding) return;
         const timer = setInterval(()=>{
-            setSlideIdx((prev)=>(prev + 1) % heroSlides.length);
+            goNext();
         }, 3200);
         return ()=>clearInterval(timer);
     }, [
-        paused
+        paused,
+        isHolding
     ]);
+    const handlePointerDown = (e)=>{
+        if (e.target.closest("a, button")) return;
+        setIsHolding(true);
+        pointerStartX.current = e.clientX;
+        hasSwipedInGesture.current = false;
+        draggedDistance.current = 0;
+    };
+    const handlePointerMove = (e)=>{
+        if (!isHolding || pointerStartX.current === null || hasSwipedInGesture.current) {
+            return;
+        }
+        const totalDelta = e.clientX - pointerStartX.current;
+        draggedDistance.current = Math.abs(totalDelta);
+        const swipeThreshold = 50;
+        if (totalDelta <= -swipeThreshold) {
+            hasSwipedInGesture.current = true;
+            goNext();
+        } else if (totalDelta >= swipeThreshold) {
+            hasSwipedInGesture.current = true;
+            goPrev();
+        }
+    };
+    const endHold = ()=>{
+        setIsHolding(false);
+        pointerStartX.current = null;
+        hasSwipedInGesture.current = false;
+        setTimeout(()=>{
+            draggedDistance.current = 0;
+        }, 50);
+    };
     const currentSlide = heroSlides[slideIdx];
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         children: [
@@ -443,41 +610,63 @@ function Home() {
                 className: "wrap grid lg:grid-cols-[230px_1fr] gap-8",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
-                        className: "hidden lg:flex flex-col gap-4 pt-10 pr-4 border-r border-black/20 text-[15px]",
+                        className: "hidden lg:flex flex-col gap-2 pt-9 pr-4 border-r border-black/15 text-[15px]",
                         children: __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["categories"].map((x, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
-                                className: "flex justify-between items-center",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
-                                        href: `/shop?cat=${encodeURIComponent(x)}`,
-                                        children: x
-                                    }, void 0, false, {
-                                        fileName: "[project]/app/page.js",
-                                        lineNumber: 153,
-                                        columnNumber: 15
-                                    }, this),
-                                    i < 2 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Icons$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Chevron"], {}, void 0, false, {
-                                        fileName: "[project]/app/page.js",
-                                        lineNumber: 154,
-                                        columnNumber: 25
-                                    }, this)
-                                ]
-                            }, x, true, {
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                    href: `/shop?cat=${encodeURIComponent(x)}`,
+                                    className: "group flex justify-between items-center py-1.5 px-2.5 -mx-2.5 rounded-md text-black/85 hover:text-[#DB4444] hover:bg-[#DB4444]/8 transition-all duration-200",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "transition-transform duration-200 group-hover:translate-x-1",
+                                            children: x
+                                        }, void 0, false, {
+                                            fileName: "[project]/app/page.js",
+                                            lineNumber: 323,
+                                            columnNumber: 17
+                                        }, this),
+                                        i < 2 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "text-black/60 group-hover:text-[#DB4444] group-hover:translate-x-1 transition-all duration-200",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Icons$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Chevron"], {}, void 0, false, {
+                                                fileName: "[project]/app/page.js",
+                                                lineNumber: 328,
+                                                columnNumber: 21
+                                            }, this)
+                                        }, void 0, false, {
+                                            fileName: "[project]/app/page.js",
+                                            lineNumber: 327,
+                                            columnNumber: 19
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/app/page.js",
+                                    lineNumber: 319,
+                                    columnNumber: 15
+                                }, this)
+                            }, x, false, {
                                 fileName: "[project]/app/page.js",
-                                lineNumber: 152,
+                                lineNumber: 318,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 150,
+                        lineNumber: 316,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        ref: heroBoxRef,
                         onMouseEnter: ()=>setPaused(true),
-                        onMouseLeave: ()=>setPaused(false),
-                        className: "mt-10 bg-black text-white rounded flex items-center justify-between gap-6 px-8 md:px-14 py-8 min-h-[344px] relative overflow-hidden",
+                        onMouseLeave: ()=>{
+                            setPaused(false);
+                            if (isHolding) endHold();
+                        },
+                        onPointerDown: handlePointerDown,
+                        onPointerMove: handlePointerMove,
+                        onPointerUp: endHold,
+                        onPointerCancel: endHold,
+                        className: `mt-10 bg-black text-white rounded flex flex-col md:flex-row items-center justify-between gap-6 px-8 md:px-14 py-8 min-h-[344px] relative overflow-hidden select-none touch-pan-y ${isHolding ? "cursor-grabbing" : "cursor-grab"}`,
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "z-10 max-w-[340px] shrink-0 transition-all duration-500",
+                                className: "z-10 max-w-[340px] shrink-0 transition-all duration-300",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         className: "flex items-center gap-3 mb-4 text-sm md:text-base font-medium text-white/95",
@@ -486,20 +675,20 @@ function Home() {
                                                 className: "inline-block w-2.5 h-2.5 rounded-full bg-[#DB4444]"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/page.js",
-                                                lineNumber: 166,
+                                                lineNumber: 353,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 children: currentSlide.series
                                             }, void 0, false, {
                                                 fileName: "[project]/app/page.js",
-                                                lineNumber: 167,
+                                                lineNumber: 354,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/page.js",
-                                        lineNumber: 165,
+                                        lineNumber: 352,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -508,57 +697,50 @@ function Home() {
                                             currentSlide.headlineLine1,
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                                 fileName: "[project]/app/page.js",
-                                                lineNumber: 171,
+                                                lineNumber: 358,
                                                 columnNumber: 15
                                             }, this),
                                             currentSlide.headlineLine2
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/page.js",
-                                        lineNumber: 169,
+                                        lineNumber: 356,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                                         href: currentSlide.href,
+                                        onClick: (e)=>{
+                                            if (draggedDistance.current > 8) e.preventDefault();
+                                        },
+                                        draggable: false,
                                         className: "inline-flex items-center gap-2 mt-6 underline underline-offset-8 hover:text-[#DB4444] transition",
                                         children: "Shop Now →"
                                     }, void 0, false, {
                                         fileName: "[project]/app/page.js",
-                                        lineNumber: 174,
+                                        lineNumber: 361,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/page.js",
-                                lineNumber: 164,
+                                lineNumber: 351,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "relative flex-1 h-[270px] md:h-[290px] rounded-lg overflow-hidden bg-black/60 z-10",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                        src: currentSlide.img,
-                                        alt: currentSlide.alt,
-                                        className: "w-full h-full object-cover object-center transition-opacity duration-500"
-                                    }, currentSlide.img, false, {
-                                        fileName: "[project]/app/page.js",
-                                        lineNumber: 183,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "pointer-events-none absolute inset-0",
-                                        style: {
-                                            background: "linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.05) 75%, rgba(0,0,0,0.45) 100%)"
-                                        }
-                                    }, void 0, false, {
-                                        fileName: "[project]/app/page.js",
-                                        lineNumber: 189,
-                                        columnNumber: 13
-                                    }, this)
-                                ]
-                            }, void 0, true, {
+                                className: "relative w-full md:flex-1 h-[260px] md:h-[300px] flex items-center justify-center z-10",
+                                children: currentSlide.img && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                    src: currentSlide.img,
+                                    alt: currentSlide.alt || currentSlide.headlineLine1 || "iPhone 18",
+                                    draggable: false,
+                                    className: "max-h-full max-w-full w-auto h-auto object-contain object-center transition-all duration-300 pointer-events-none"
+                                }, currentSlide.img, false, {
+                                    fileName: "[project]/app/page.js",
+                                    lineNumber: 375,
+                                    columnNumber: 15
+                                }, this)
+                            }, void 0, false, {
                                 fileName: "[project]/app/page.js",
-                                lineNumber: 182,
+                                lineNumber: 373,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -570,24 +752,24 @@ function Home() {
                                         className: `w-3 h-3 rounded-full transition ${i === slideIdx ? "bg-[#DB4444] ring-2 ring-white scale-110" : "bg-white/50 hover:bg-white/80"}`
                                     }, s.series, false, {
                                         fileName: "[project]/app/page.js",
-                                        lineNumber: 200,
+                                        lineNumber: 387,
                                         columnNumber: 15
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/app/page.js",
-                                lineNumber: 198,
+                                lineNumber: 385,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 159,
+                        lineNumber: 336,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 149,
+                lineNumber: 315,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -626,7 +808,7 @@ function Home() {
                                                         children: l
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/page.js",
-                                                        lineNumber: 228,
+                                                        lineNumber: 415,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -634,13 +816,13 @@ function Home() {
                                                         children: pad(v)
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/page.js",
-                                                        lineNumber: 229,
+                                                        lineNumber: 416,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/page.js",
-                                                lineNumber: 227,
+                                                lineNumber: 414,
                                                 columnNumber: 17
                                             }, this),
                                             i < 3 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -648,43 +830,46 @@ function Home() {
                                                 children: ":"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/page.js",
-                                                lineNumber: 231,
+                                                lineNumber: 418,
                                                 columnNumber: 27
                                             }, this)
                                         ]
                                     }, l, true, {
                                         fileName: "[project]/app/page.js",
-                                        lineNumber: 226,
+                                        lineNumber: 413,
                                         columnNumber: 15
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/app/page.js",
-                                lineNumber: 219,
+                                lineNumber: 406,
                                 columnNumber: 11
                             }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$SectionTitle$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ArrowBtns"], {}, void 0, false, {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SliderArrows, {
+                                onPrev: handleFlashPrev,
+                                onNext: handleFlashNext
+                            }, void 0, false, {
                                 fileName: "[project]/app/page.js",
-                                lineNumber: 235,
+                                lineNumber: 422,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 218,
+                        lineNumber: 405,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "grid grid-cols-2 lg:grid-cols-4 gap-8",
-                        children: __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["products"].slice(0, 4).map((p)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ProductCard$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                        className: "grid grid-cols-2 lg:grid-cols-4 gap-8 transition-all duration-300",
+                        children: flashProducts.map((p, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ProductCard$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                                 p: p
-                            }, p.id, false, {
+                            }, `${p.id}-${flashStart}-${idx}`, false, {
                                 fileName: "[project]/app/page.js",
-                                lineNumber: 239,
+                                lineNumber: 429,
                                 columnNumber: 13
                             }, this))
-                    }, void 0, false, {
+                    }, flashStart, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 237,
+                        lineNumber: 424,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -695,18 +880,18 @@ function Home() {
                             children: "View All Products"
                         }, void 0, false, {
                             fileName: "[project]/app/page.js",
-                            lineNumber: 243,
+                            lineNumber: 433,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 242,
+                        lineNumber: 432,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 217,
+                lineNumber: 404,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -715,20 +900,23 @@ function Home() {
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$SectionTitle$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                         tag: "Categories",
                         title: "Browse By Category",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$SectionTitle$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ArrowBtns"], {}, void 0, false, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SliderArrows, {
+                            onPrev: handleCatPrev,
+                            onNext: handleCatNext
+                        }, void 0, false, {
                             fileName: "[project]/app/page.js",
-                            lineNumber: 252,
+                            lineNumber: 442,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 251,
+                        lineNumber: 441,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-7",
-                        children: cats.map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                type: "button",
+                        className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-7 transition-all duration-300",
+                        children: orderedCats.map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                href: `/shop?cat=${encodeURIComponent(item.name)}`,
                                 className: "rounded h-[145px] border border-black/25 bg-white text-black flex flex-col items-center justify-center gap-3.5 transition hover:bg-[#DB4444] hover:text-white hover:border-[#DB4444] active:bg-white active:text-black active:border-black/25",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -736,7 +924,7 @@ function Home() {
                                         children: item.icon
                                     }, void 0, false, {
                                         fileName: "[project]/app/page.js",
-                                        lineNumber: 261,
+                                        lineNumber: 454,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -744,24 +932,24 @@ function Home() {
                                         children: item.name
                                     }, void 0, false, {
                                         fileName: "[project]/app/page.js",
-                                        lineNumber: 262,
+                                        lineNumber: 455,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, item.name, true, {
                                 fileName: "[project]/app/page.js",
-                                lineNumber: 256,
+                                lineNumber: 449,
                                 columnNumber: 13
                             }, this))
-                    }, void 0, false, {
+                    }, catStart, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 254,
+                        lineNumber: 444,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 250,
+                lineNumber: 440,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -776,12 +964,12 @@ function Home() {
                             children: "View All"
                         }, void 0, false, {
                             fileName: "[project]/app/page.js",
-                            lineNumber: 271,
+                            lineNumber: 464,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 270,
+                        lineNumber: 463,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -790,18 +978,18 @@ function Home() {
                                 p: p
                             }, p.id, false, {
                                 fileName: "[project]/app/page.js",
-                                lineNumber: 277,
+                                lineNumber: 470,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 275,
+                        lineNumber: 468,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 269,
+                lineNumber: 462,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -816,7 +1004,7 @@ function Home() {
                                     children: "Categories"
                                 }, void 0, false, {
                                     fileName: "[project]/app/page.js",
-                                    lineNumber: 286,
+                                    lineNumber: 479,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -825,14 +1013,14 @@ function Home() {
                                         "Enhance Your",
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                             fileName: "[project]/app/page.js",
-                                            lineNumber: 288,
+                                            lineNumber: 481,
                                             columnNumber: 27
                                         }, this),
                                         "Music Experience"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/page.js",
-                                    lineNumber: 287,
+                                    lineNumber: 480,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -861,7 +1049,7 @@ function Home() {
                                                     children: pad(v)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/page.js",
-                                                    lineNumber: 301,
+                                                    lineNumber: 494,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -869,32 +1057,33 @@ function Home() {
                                                     children: l
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/page.js",
-                                                    lineNumber: 302,
+                                                    lineNumber: 495,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, l, true, {
                                             fileName: "[project]/app/page.js",
-                                            lineNumber: 297,
+                                            lineNumber: 490,
                                             columnNumber: 17
                                         }, this))
                                 }, void 0, false, {
                                     fileName: "[project]/app/page.js",
-                                    lineNumber: 290,
+                                    lineNumber: 483,
                                     columnNumber: 13
                                 }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                    className: "bg-green2 text-white px-12 py-4 rounded",
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                    href: "/shop?cat=Electronics",
+                                    className: "inline-block bg-green2 text-white px-12 py-4 rounded hover:opacity-90 transition",
                                     children: "Buy Now!"
                                 }, void 0, false, {
                                     fileName: "[project]/app/page.js",
-                                    lineNumber: 306,
+                                    lineNumber: 499,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/page.js",
-                            lineNumber: 285,
+                            lineNumber: 478,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -905,33 +1094,33 @@ function Home() {
                                     "aria-hidden": "true"
                                 }, void 0, false, {
                                     fileName: "[project]/app/page.js",
-                                    lineNumber: 309,
+                                    lineNumber: 507,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                    src: "/products/music-banner.png",
-                                    alt: "Speaker",
+                                    src: musicBannerSpeakerProduct.img,
+                                    alt: musicBannerSpeakerProduct.name,
                                     className: "relative z-10 w-full max-h-[380px] object-contain"
                                 }, void 0, false, {
                                     fileName: "[project]/app/page.js",
-                                    lineNumber: 313,
+                                    lineNumber: 511,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/page.js",
-                            lineNumber: 308,
+                            lineNumber: 506,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/page.js",
-                    lineNumber: 284,
+                    lineNumber: 477,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 283,
+                lineNumber: 476,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -940,29 +1129,81 @@ function Home() {
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$SectionTitle$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                         tag: "Our Products",
                         title: "Explore Our Products",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$SectionTitle$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ArrowBtns"], {}, void 0, false, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SliderArrows, {
+                            onPrev: handleExploreTopPrev,
+                            onNext: handleExploreTopNext
+                        }, void 0, false, {
                             fileName: "[project]/app/page.js",
-                            lineNumber: 325,
+                            lineNumber: 523,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 324,
+                        lineNumber: 522,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14",
-                        children: __TURBOPACK__imported__module__$5b$project$5d2f$data$2f$products$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["products"].slice(8, 16).map((p, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ProductCard$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                        className: "grid grid-cols-2 lg:grid-cols-4 gap-8 transition-all duration-300",
+                        children: exploreTopRow.map((p, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ProductCard$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                                 p: p,
-                                colors: i >= 4
-                            }, p.id, false, {
+                                colors: false
+                            }, `${p.id}-top-${exploreTopStart}-${i}`, false, {
                                 fileName: "[project]/app/page.js",
-                                lineNumber: 329,
+                                lineNumber: 531,
                                 columnNumber: 13
                             }, this))
-                    }, void 0, false, {
+                    }, exploreTopStart, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 327,
+                        lineNumber: 526,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "mt-12",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "flex items-center justify-between mb-6",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "text-sm font-medium text-black/60",
+                                        children: "Featured Selection"
+                                    }, void 0, false, {
+                                        fileName: "[project]/app/page.js",
+                                        lineNumber: 537,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(SliderArrows, {
+                                        onPrev: handleExploreBottomPrev,
+                                        onNext: handleExploreBottomNext
+                                    }, void 0, false, {
+                                        fileName: "[project]/app/page.js",
+                                        lineNumber: 538,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/app/page.js",
+                                lineNumber: 536,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "grid grid-cols-2 lg:grid-cols-4 gap-8 transition-all duration-300",
+                                children: exploreBottomRow.map((p, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ProductCard$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                        p: p,
+                                        colors: true
+                                    }, `${p.id}-bottom-${exploreBottomStart}-${i}`, false, {
+                                        fileName: "[project]/app/page.js",
+                                        lineNumber: 546,
+                                        columnNumber: 15
+                                    }, this))
+                            }, exploreBottomStart, false, {
+                                fileName: "[project]/app/page.js",
+                                lineNumber: 541,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/app/page.js",
+                        lineNumber: 535,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -973,18 +1214,18 @@ function Home() {
                             children: "View All Products"
                         }, void 0, false, {
                             fileName: "[project]/app/page.js",
-                            lineNumber: 333,
+                            lineNumber: 552,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 332,
+                        lineNumber: 551,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 323,
+                lineNumber: 521,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -995,7 +1236,7 @@ function Home() {
                         title: "New Arrival"
                     }, void 0, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 341,
+                        lineNumber: 560,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1005,20 +1246,22 @@ function Home() {
                                 className: "md:row-span-2 min-h-[600px]",
                                 i: "/products/ps5.png",
                                 t: "PlayStation 5",
-                                d: "Black and White version of the PS5 coming out on sale."
+                                d: "Black and White version of the PS5 coming out on sale.",
+                                category: "Electronics"
                             }, void 0, false, {
                                 fileName: "[project]/app/page.js",
-                                lineNumber: 343,
+                                lineNumber: 562,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Tile, {
                                 blend: true,
                                 i: "/products/womencollection.png",
                                 t: "Women's Collections",
-                                d: "Featured woman collections that give you another vibe."
+                                d: "Featured woman collections that give you another vibe.",
+                                category: "Woman's Fashion"
                             }, void 0, false, {
                                 fileName: "[project]/app/page.js",
-                                lineNumber: 349,
+                                lineNumber: 569,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1027,52 +1270,55 @@ function Home() {
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Tile, {
                                         i: "/products/speakers.png",
                                         t: "Speakers",
-                                        d: "Amazon wireless speakers"
+                                        d: "Amazon wireless speakers",
+                                        category: "Electronics"
                                     }, void 0, false, {
                                         fileName: "[project]/app/page.js",
-                                        lineNumber: 356,
+                                        lineNumber: 577,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Tile, {
                                         i: "/products/perfume.png",
                                         t: "Perfume",
-                                        d: "GUCCI INTENSE OUD EDP"
+                                        d: "GUCCI INTENSE OUD EDP",
+                                        category: "Health & Beauty"
                                     }, void 0, false, {
                                         fileName: "[project]/app/page.js",
-                                        lineNumber: 357,
+                                        lineNumber: 583,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/page.js",
-                                lineNumber: 355,
+                                lineNumber: 576,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 342,
+                        lineNumber: 561,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 340,
+                lineNumber: 559,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$Services$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 361,
+                lineNumber: 592,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/page.js",
-        lineNumber: 147,
+        lineNumber: 313,
         columnNumber: 5
     }, this);
 }
-function Tile({ i, t, d, className = "", blend = false }) {
+function Tile({ i, t, d, category = "", className = "", blend = false }) {
+    const targetHref = category ? `/shop?cat=${encodeURIComponent(category)}` : "/shop";
     const handleImgError = (e)=>{
         const src = e.currentTarget.getAttribute("src") || "";
         if (src.endsWith(".png")) {
@@ -1080,22 +1326,31 @@ function Tile({ i, t, d, className = "", blend = false }) {
         }
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: `bg-black text-white rounded relative flex items-end p-8 min-h-[284px] overflow-hidden ${className}`,
+        className: `group bg-black text-white rounded relative flex items-end p-8 min-h-[284px] overflow-hidden ${className}`,
         children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                href: targetHref,
+                "aria-label": `${t} - ${category || "Shop"}`,
+                className: "absolute inset-0 z-10"
+            }, void 0, false, {
+                fileName: "[project]/app/page.js",
+                lineNumber: 613,
+                columnNumber: 7
+            }, this),
             blend ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                         src: i,
                         alt: t,
                         onError: handleImgError,
-                        className: "absolute inset-0 h-full w-full object-cover object-center opacity-90",
+                        className: "absolute inset-0 h-full w-full object-cover object-center opacity-90 transition-transform duration-500 group-hover:scale-105 pointer-events-none",
                         style: {
                             WebkitMaskImage: "radial-gradient(ellipse 72% 76% at 62% 52%, #000 38%, rgba(0,0,0,0.55) 68%, transparent 100%)",
                             maskImage: "radial-gradient(ellipse 72% 76% at 62% 52%, #000 38%, rgba(0,0,0,0.55) 68%, transparent 100%)"
                         }
                     }, void 0, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 380,
+                        lineNumber: 620,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1105,33 +1360,33 @@ function Tile({ i, t, d, className = "", blend = false }) {
                         }
                     }, void 0, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 392,
+                        lineNumber: 632,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 379,
+                lineNumber: 619,
                 columnNumber: 9
             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                 src: i,
                 alt: t,
                 onError: handleImgError,
-                className: "absolute inset-0 m-auto max-h-[75%] max-w-[75%] object-contain"
+                className: "absolute inset-0 m-auto max-h-[75%] max-w-[75%] object-contain transition-transform duration-500 group-hover:scale-105 pointer-events-none"
             }, void 0, false, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 401,
+                lineNumber: 641,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "relative z-10 max-w-[242px]",
+                className: "relative z-20 max-w-[242px] pointer-events-none",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
                         className: "text-2xl font-semibold mb-2",
                         children: t
                     }, void 0, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 409,
+                        lineNumber: 649,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1139,28 +1394,28 @@ function Tile({ i, t, d, className = "", blend = false }) {
                         children: d
                     }, void 0, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 410,
+                        lineNumber: 650,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
-                        href: "/shop",
-                        className: "font-medium underline underline-offset-4",
+                        href: targetHref,
+                        className: "pointer-events-auto inline-block font-medium underline underline-offset-4 hover:text-[#DB4444] transition",
                         children: "Shop Now"
                     }, void 0, false, {
                         fileName: "[project]/app/page.js",
-                        lineNumber: 411,
+                        lineNumber: 651,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/page.js",
-                lineNumber: 408,
+                lineNumber: 648,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/page.js",
-        lineNumber: 375,
+        lineNumber: 610,
         columnNumber: 5
     }, this);
 }
@@ -1939,184 +2194,13 @@ function Services() {
 __turbopack_context__.s([
     "categories",
     ()=>categories,
+    "fashionBrands",
+    ()=>fashionBrands,
     "products",
-    ()=>products
+    ()=>products,
+    "womanFashionSubCategories",
+    ()=>womanFashionSubCategories
 ]);
-const products = [
-    {
-        id: 1,
-        img: "/products/p1.png",
-        name: "HABIT HV-G92 Gamepad",
-        price: 120,
-        old: 160,
-        off: 40,
-        rating: 5,
-        reviews: 88,
-        emoji: "🎮",
-        cat: "Gaming"
-    },
-    {
-        id: 2,
-        img: "/products/p2.png",
-        name: "AK-900 Wired Keyboard",
-        price: 960,
-        old: 1160,
-        off: 35,
-        rating: 4,
-        reviews: 75,
-        emoji: "⌨️",
-        cat: "Computers"
-    },
-    {
-        id: 3,
-        img: "/products/p3.png",
-        name: "IPS LCD Gaming Monitor",
-        price: 370,
-        old: 400,
-        off: 30,
-        rating: 5,
-        reviews: 99,
-        emoji: "🖥️",
-        cat: "Computers"
-    },
-    {
-        id: 4,
-        img: "/products/p4.png",
-        name: "S-Series Comfort Chair",
-        price: 375,
-        old: 400,
-        off: 25,
-        rating: 4.5,
-        reviews: 99,
-        emoji: "🪑",
-        cat: "Home"
-    },
-    {
-        id: 5,
-        img: "/products/p5.png",
-        name: "The north coat",
-        price: 260,
-        old: 360,
-        rating: 5,
-        reviews: 65,
-        emoji: "🧥",
-        cat: "Fashion"
-    },
-    {
-        id: 6,
-        img: "/products/p6.png",
-        name: "Gucci duffle bag",
-        price: 960,
-        old: 1160,
-        rating: 4.5,
-        reviews: 65,
-        emoji: "👜",
-        cat: "Fashion"
-    },
-    {
-        id: 7,
-        img: "/products/p7.png",
-        name: "RGB liquid CPU Cooler",
-        price: 160,
-        old: 170,
-        rating: 4.5,
-        reviews: 65,
-        emoji: "🌀",
-        cat: "Computers"
-    },
-    {
-        id: 8,
-        img: "/products/p8.png",
-        name: "Small BookSelf",
-        price: 360,
-        rating: 5,
-        reviews: 65,
-        emoji: "📚",
-        cat: "Home"
-    },
-    {
-        id: 9,
-        img: "/products/p9.png",
-        name: "Breed Dry Dog Food",
-        price: 100,
-        rating: 3,
-        reviews: 35,
-        emoji: "🐶",
-        cat: "Pets"
-    },
-    {
-        id: 10,
-        img: "/products/p10.png",
-        name: "CANON EOS DLR Camera",
-        price: 360,
-        rating: 4,
-        reviews: 95,
-        emoji: "📷",
-        cat: "Camera"
-    },
-    {
-        id: 11,
-        img: "/products/p11.png",
-        name: "ANUS FHD Gaming Laptop",
-        price: 700,
-        rating: 5,
-        reviews: 325,
-        emoji: "💻",
-        cat: "Computers"
-    },
-    {
-        id: 12,
-        img: "/products/p12.png",
-        name: "Curly Product Set",
-        price: 500,
-        rating: 4,
-        reviews: 145,
-        emoji: "🧴",
-        cat: "Beauty"
-    },
-    {
-        id: 13,
-        img: "/products/p13.png",
-        name: "Kids Electric Car",
-        price: 960,
-        rating: 5,
-        reviews: 65,
-        emoji: "🚗",
-        cat: "Toys",
-        isNew: true
-    },
-    {
-        id: 14,
-        img: "/products/p14.png",
-        name: "Jr. Zoom Soccer Cleats",
-        price: 1160,
-        rating: 5,
-        reviews: 35,
-        emoji: "⚽",
-        cat: "Sports"
-    },
-    {
-        id: 15,
-        img: "/products/p15.png",
-        name: "GP11 Shooter USB Gamepad",
-        price: 660,
-        rating: 4.5,
-        reviews: 55,
-        emoji: "🕹️",
-        cat: "Gaming",
-        isNew: true
-    },
-    {
-        id: 16,
-        img: "/products/p16.png",
-        name: "Quilted Satin Jacket",
-        price: 660,
-        rating: 4.5,
-        reviews: 55,
-        emoji: "🧥",
-        cat: "Fashion"
-    }
-];
 const categories = [
     "Woman's Fashion",
     "Men's Fashion",
@@ -2127,6 +2211,368 @@ const categories = [
     "Baby's & Toys",
     "Groceries & Pets",
     "Health & Beauty"
+];
+const womanFashionSubCategories = [
+    "All",
+    "Women Bags"
+];
+const fashionBrands = [
+    "COACH",
+    "CHLOE",
+    "THE VEIL",
+    "DEMELLIER",
+    "DRAGON DIFFUSION",
+    "ALAIA",
+    "MARC JACOBS",
+    "Zara",
+    "Mango",
+    "H&M",
+    "Vero Moda"
+];
+const bagCatalogItems = [
+    {
+        brand: "COACH",
+        name: "COACH Tabby 26 Pebbled-Leather Shoulder Bag",
+        price: 603,
+        old: 660
+    },
+    {
+        brand: "CHLOE",
+        name: "CHLOE Moon Small Leather Saddle Bag",
+        price: 1969,
+        old: 2150
+    },
+    {
+        brand: "CHLOE",
+        name: "CHLOE Icons Mini Leather Shoulder Bag",
+        price: 1207,
+        old: 1320
+    },
+    {
+        brand: "THE VEIL",
+        name: "THE VEIL The Melt Beaded Shoulder Bag",
+        price: 2794,
+        old: 2990
+    },
+    {
+        brand: "DEMELLIER",
+        name: "DEMELLIER The Brooklyn Leather Shoulder Bag",
+        price: 794,
+        old: 850
+    },
+    {
+        brand: "DRAGON DIFFUSION",
+        name: "DRAGON DIFFUSION Borse Woven Leather Pouch Bag",
+        price: 349,
+        old: 395
+    },
+    {
+        brand: "ALAIA",
+        name: "ALAIA Le Teckel Medium Leather Shoulder Bag",
+        price: 2667,
+        old: 2850
+    },
+    {
+        brand: "ALAIA",
+        name: "ALAIA Le Coeur Soft Leather Pouch Bag",
+        price: 1715,
+        old: 1850
+    },
+    {
+        brand: "ALAIA",
+        name: "ALAIA Le Coeur Soft Mini Leather Pouch Bag",
+        price: 826,
+        old: 890
+    },
+    {
+        brand: "ALAIA",
+        name: "ALAIA Le Teckel Leather Pouch",
+        price: 876,
+        old: 950
+    },
+    {
+        brand: "ALAIA",
+        name: "ALAIA Mina 37 Leather Shoulder Bag",
+        price: 2985,
+        old: 3190
+    },
+    {
+        brand: "ALAIA",
+        name: "ALAIA Mina 20 Perforated Leather Tote Bag",
+        price: 2286,
+        old: 2450
+    },
+    {
+        brand: "MARC JACOBS",
+        name: "MARC JACOBS Scene Convertible Leather Mini Bag",
+        price: 286,
+        old: 325
+    },
+    {
+        brand: "MARC JACOBS",
+        name: "MARC JACOBS Locker Leather Shoulder Bag",
+        price: 603,
+        old: 660
+    },
+    {
+        brand: "Zara",
+        name: "Zara Quilted Chain Crossbody Bag",
+        price: 69,
+        old: 89
+    },
+    {
+        brand: "Zara",
+        name: "Zara Structured Top Handle Tote Bag",
+        price: 79,
+        old: 99
+    },
+    {
+        brand: "Mango",
+        name: "Mango Buckled Shoulder Bag",
+        price: 74,
+        old: 95
+    },
+    {
+        brand: "H&M",
+        name: "H&M Faux Leather Slouch Bag",
+        price: 45,
+        old: 59
+    },
+    {
+        brand: "Vero Moda",
+        name: "Vero Moda Everyday Bucket Bag",
+        price: 54,
+        old: 69
+    }
+];
+const womenBagProducts = Array.from({
+    length: 58
+}, (_, index)=>{
+    const num = index + 1;
+    const preset = bagCatalogItems[index % bagCatalogItems.length];
+    const cycle = Math.floor(index / bagCatalogItems.length);
+    const itemName = cycle > 0 ? `${preset.name} (${preset.brand} Ed. ${cycle + 1})` : preset.name;
+    const price = preset.price + cycle * 15;
+    const old = preset.old + cycle * 20;
+    return {
+        id: 100 + num,
+        img: `/products/women-bags/bag-${num}.jpg`,
+        name: itemName,
+        price,
+        old,
+        rating: 4 + num % 2,
+        reviews: 35 + num * 13 % 140,
+        category: "Woman's Fashion",
+        subCategory: "Women Bags",
+        brand: preset.brand
+    };
+});
+const products = [
+    {
+        id: 1,
+        img: "/products/p1.png",
+        name: "HABIT HV-G92 Gamepad",
+        price: 120,
+        old: 160,
+        rating: 5,
+        reviews: 88,
+        category: "Electronics",
+        subCategory: "Gaming",
+        brand: "Generic"
+    },
+    {
+        id: 2,
+        img: "/products/p2.png",
+        name: "AK-900 Wired Keyboard",
+        price: 960,
+        old: 1160,
+        rating: 4,
+        reviews: 75,
+        category: "Electronics",
+        subCategory: "Accessories",
+        brand: "Generic"
+    },
+    {
+        id: 3,
+        img: "/products/p3.png",
+        name: "IPS LCD Gaming Monitor",
+        price: 370,
+        old: 400,
+        rating: 5,
+        reviews: 99,
+        category: "Electronics",
+        subCategory: "Monitors",
+        brand: "Generic"
+    },
+    {
+        id: 4,
+        img: "/products/p4.png",
+        name: "S-Series Comfort Chair",
+        price: 375,
+        old: 400,
+        rating: 5,
+        reviews: 99,
+        category: "Home & Lifestyle",
+        subCategory: "Furniture",
+        brand: "Generic"
+    },
+    {
+        id: 5,
+        img: "/products/p5.png",
+        name: "The north coat",
+        price: 260,
+        old: 360,
+        rating: 5,
+        reviews: 65,
+        category: "Men's Fashion",
+        subCategory: "Outerwear",
+        brand: "The North Face"
+    },
+    {
+        id: 6,
+        img: "/products/p6.png",
+        name: "Gucci duffle bag",
+        price: 960,
+        old: 1160,
+        rating: 4,
+        reviews: 65,
+        category: "Woman's Fashion",
+        subCategory: "Women Bags",
+        brand: "Gucci"
+    },
+    {
+        id: 7,
+        img: "/products/p7.png",
+        name: "RGB liquid CPU Cooler",
+        price: 160,
+        old: 170,
+        rating: 4,
+        reviews: 65,
+        category: "Electronics",
+        subCategory: "Components",
+        brand: "Generic"
+    },
+    {
+        id: 8,
+        img: "/products/p8.png",
+        name: "Small BookSelf",
+        price: 360,
+        old: 420,
+        rating: 5,
+        reviews: 65,
+        category: "Home & Lifestyle",
+        subCategory: "Furniture",
+        brand: "Generic"
+    },
+    {
+        id: 9,
+        img: "/products/p9.png",
+        name: "Breed Dry Dog Food",
+        price: 100,
+        old: 120,
+        rating: 3,
+        reviews: 35,
+        category: "Groceries & Pets",
+        subCategory: "Pet Food",
+        brand: "Generic"
+    },
+    {
+        id: 10,
+        img: "/products/p10.png",
+        name: "CANON EOS DSLR Camera",
+        price: 360,
+        old: 420,
+        rating: 4,
+        reviews: 95,
+        category: "Electronics",
+        subCategory: "Camera",
+        brand: "Canon"
+    },
+    {
+        id: 11,
+        img: "/products/p11.png",
+        name: "ASUS FHD Gaming Laptop",
+        price: 700,
+        old: 820,
+        rating: 5,
+        reviews: 325,
+        category: "Electronics",
+        subCategory: "Computers",
+        brand: "ASUS"
+    },
+    {
+        id: 12,
+        img: "/products/p12.png",
+        name: "Curly Product Set",
+        price: 500,
+        old: 580,
+        rating: 4,
+        reviews: 145,
+        category: "Health & Beauty",
+        subCategory: "Hair Care",
+        brand: "Curology"
+    },
+    {
+        id: 13,
+        img: "/products/p13.png",
+        name: "Kids Electric Car",
+        price: 960,
+        old: 1120,
+        rating: 5,
+        reviews: 65,
+        category: "Baby's & Toys",
+        subCategory: "Ride-On Toys",
+        brand: "Generic"
+    },
+    {
+        id: 14,
+        img: "/products/p14.png",
+        name: "Jr. Zoom Soccer Cleats",
+        price: 1160,
+        old: 1300,
+        rating: 5,
+        reviews: 35,
+        category: "Sports & Outdoor",
+        subCategory: "Footwear",
+        brand: "Nike"
+    },
+    {
+        id: 15,
+        img: "/products/p15.png",
+        name: "GP11 Shooter USB Gamepad",
+        price: 660,
+        old: 750,
+        rating: 4,
+        reviews: 55,
+        category: "Electronics",
+        subCategory: "Gaming",
+        brand: "Fantech"
+    },
+    {
+        id: 16,
+        img: "/products/p16.png",
+        name: "Quilted Satin Jacket",
+        price: 660,
+        old: 740,
+        rating: 4,
+        reviews: 55,
+        category: "Men's Fashion",
+        subCategory: "Jackets",
+        brand: "Generic"
+    },
+    {
+        id: 17,
+        img: "/products/music-banner.png",
+        name: "JBL Portable Wireless Speaker",
+        price: 350,
+        old: 420,
+        rating: 5,
+        reviews: 128,
+        category: "Electronics",
+        subCategory: "Audio",
+        brand: "JBL"
+    },
+    ...womenBagProducts
 ];
 })];})()
 

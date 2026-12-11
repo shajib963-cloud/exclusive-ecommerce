@@ -312,7 +312,7 @@ function Navbar() {
                                     }, void 0, false, {
                                         fileName: "[project]/components/Header.js",
                                         lineNumber: 214,
-                                        columnNumber: 12
+                                        columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
