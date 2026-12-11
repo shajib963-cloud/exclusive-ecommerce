@@ -1,11 +1,56 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-body { @apply font-poppins text-black bg-white; }
-@layer components {
-  .btn-red { @apply bg-brand text-white px-12 py-4 rounded hover:opacity-90 transition; }
-  .btn-outline { @apply border border-black/50 px-12 py-4 rounded hover:bg-black hover:text-white transition; }
-  .input-soft { @apply bg-soft rounded px-4 py-3 w-full outline-none focus:ring-1 focus:ring-brand; }
-  .input-line { @apply border-b border-black/40 py-2 w-full outline-none focus:border-brand bg-transparent; }
-  .wrap { @apply max-w-page mx-auto px-4; }
+
+:root {
+  --page-bg: #F3F3F4;
+  --brand-accent: #7A0026;
+  --brand-accent-hover: #5E001D;
+  --brand-accent-soft: rgba(122, 0, 38, 0.08);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--page-bg);
+    color: #111827;
+    overflow-x: hidden;
+  }
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1170px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+.btn-red {
+  background-color: var(--brand-accent);
+  color: #ffffff;
+  padding: 12px 28px;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-red:hover {
+  background-color: var(--brand-accent-hover);
+}
+
+.text-brand {
+  color: var(--brand-accent);
+}
+
+.bg-brand {
+  background-color: var(--brand-accent);
 }

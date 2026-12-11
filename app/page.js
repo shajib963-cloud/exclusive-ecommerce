@@ -73,6 +73,7 @@ const heroSlides = [
 const cats = [
   {
     name: "Phones",
+    href: "/shop?cat=Electronics&sub=Phone",
     icon: (
       <svg viewBox="0 0 56 56" className="w-12 h-12" fill="none" stroke="currentColor" strokeWidth="2.2">
         <rect x="17" y="7" width="22" height="42" rx="4" />
@@ -83,6 +84,7 @@ const cats = [
   },
   {
     name: "Computers",
+    href: "/shop?cat=Electronics&sub=Computer",
     icon: (
       <svg viewBox="0 0 56 56" className="w-12 h-12" fill="none" stroke="currentColor" strokeWidth="2.2">
         <rect x="9" y="10" width="38" height="27" rx="3" />
@@ -93,6 +95,7 @@ const cats = [
   },
   {
     name: "SmartWatch",
+    href: "/shop?cat=Electronics&sub=SmartWatch",
     icon: (
       <svg viewBox="0 0 56 56" className="w-12 h-12" fill="none" stroke="currentColor" strokeWidth="2.2">
         <rect x="17" y="15" width="22" height="26" rx="6" />
@@ -106,6 +109,7 @@ const cats = [
   },
   {
     name: "Camera",
+    href: "/shop?cat=Electronics&sub=Camera",
     icon: (
       <svg viewBox="0 0 56 56" className="w-12 h-12" fill="none" stroke="currentColor" strokeWidth="2.2">
         <path d="M10 21a4 4 0 0 1 4-4h5l3-4h12l3 4h5a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V21Z" />
@@ -116,6 +120,7 @@ const cats = [
   },
   {
     name: "HeadPhones",
+    href: "/shop?cat=Electronics&sub=Headphones",
     icon: (
       <svg viewBox="0 0 56 56" className="w-12 h-12" fill="none" stroke="currentColor" strokeWidth="2.2">
         <path d="M12 31v-3a16 16 0 0 1 32 0v3" />
@@ -126,6 +131,7 @@ const cats = [
   },
   {
     name: "Gaming",
+    href: "/shop?cat=Electronics&sub=Gaming",
     icon: (
       <svg viewBox="0 0 56 56" className="w-12 h-12" fill="none" stroke="currentColor" strokeWidth="2.2">
         <path d="M14 20h28a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6Z" />
@@ -147,7 +153,7 @@ function SliderArrows({ onPrev, onNext }) {
         type="button"
         onClick={onPrev}
         aria-label="Previous items"
-        className="w-10 h-10 rounded-full bg-[#F5F5F5] text-black flex items-center justify-center hover:bg-[#DB4444] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
+        className="w-10 h-10 rounded-full bg-black/5 text-black flex items-center justify-center hover:bg-[#7A0026] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
       >
         <span className="text-base leading-none">←</span>
       </button>
@@ -155,7 +161,7 @@ function SliderArrows({ onPrev, onNext }) {
         type="button"
         onClick={onNext}
         aria-label="Next items"
-        className="w-10 h-10 rounded-full bg-[#F5F5F5] text-black flex items-center justify-center hover:bg-[#DB4444] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
+        className="w-10 h-10 rounded-full bg-black/5 text-black flex items-center justify-center hover:bg-[#7A0026] hover:text-white active:scale-95 transition-all duration-200 cursor-pointer"
       >
         <span className="text-base leading-none">→</span>
       </button>
@@ -310,7 +316,7 @@ export default function Home() {
   const currentSlide = heroSlides[slideIdx];
 
   return (
-    <div>
+    <div className="bg-[#F3F3F4]">
       {/* Hero */}
       <section className="wrap grid lg:grid-cols-[230px_1fr] gap-8">
         <ul className="hidden lg:flex flex-col gap-2 pt-9 pr-4 border-r border-black/15 text-[15px]">
@@ -318,13 +324,13 @@ export default function Home() {
             <li key={x}>
               <Link
                 href={`/shop?cat=${encodeURIComponent(x)}`}
-                className="group flex justify-between items-center py-1.5 px-2.5 -mx-2.5 rounded-md text-black/85 hover:text-[#DB4444] hover:bg-[#DB4444]/8 transition-all duration-200"
+                className="group flex justify-between items-center py-1.5 px-2.5 -mx-2.5 rounded-md text-black/85 hover:text-[#7A0026] hover:bg-[#7A0026]/8 transition-all duration-200"
               >
                 <span className="transition-transform duration-200 group-hover:translate-x-1">
                   {x}
                 </span>
                 {i < 2 && (
-                  <span className="text-black/60 group-hover:text-[#DB4444] group-hover:translate-x-1 transition-all duration-200">
+                  <span className="text-black/60 group-hover:text-[#7A0026] group-hover:translate-x-1 transition-all duration-200">
                     <Chevron />
                   </span>
                 )}
@@ -350,7 +356,7 @@ export default function Home() {
         >
           <div className="z-10 max-w-[340px] shrink-0 transition-all duration-300">
             <p className="flex items-center gap-3 mb-4 text-sm md:text-base font-medium text-white/95">
-              <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#DB4444]" />
+              <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#7A0026]" />
               <span>{currentSlide.series}</span>
             </p>
             <h1 className="text-3xl md:text-5xl font-semibold leading-tight tracking-wide">
@@ -364,7 +370,7 @@ export default function Home() {
                 if (draggedDistance.current > 8) e.preventDefault();
               }}
               draggable={false}
-              className="inline-flex items-center gap-2 mt-6 underline underline-offset-8 hover:text-[#DB4444] transition"
+              className="inline-flex items-center gap-2 mt-6 underline underline-offset-8 hover:text-[#7A0026] transition"
             >
               Shop Now →
             </Link>
@@ -391,7 +397,7 @@ export default function Home() {
                 onClick={() => setSlideIdx(i)}
                 className={`w-3 h-3 rounded-full transition ${
                   i === slideIdx
-                    ? "bg-[#DB4444] ring-2 ring-white scale-110"
+                    ? "bg-[#7A0026] ring-2 ring-white scale-110"
                     : "bg-white/50 hover:bg-white/80"
                 }`}
               />
@@ -448,8 +454,8 @@ export default function Home() {
           {orderedCats.map((item) => (
             <Link
               key={item.name}
-              href={`/shop?cat=${encodeURIComponent(item.name)}`}
-              className="rounded h-[145px] border border-black/25 bg-white text-black flex flex-col items-center justify-center gap-3.5 transition hover:bg-[#DB4444] hover:text-white hover:border-[#DB4444] active:bg-white active:text-black active:border-black/25"
+              href={item.href}
+              className="rounded h-[145px] border border-black/25 bg-[#F3F3F4] text-black flex flex-col items-center justify-center gap-3.5 transition hover:bg-[#7A0026] hover:text-white hover:border-[#7A0026] active:bg-[#F3F3F4] active:text-black active:border-black/25"
             >
               <span className="flex items-center justify-center">{item.icon}</span>
               <span className="text-sm font-normal">{item.name}</span>
@@ -650,7 +656,7 @@ function Tile({ i, t, d, category = "", className = "", blend = false }) {
         <p className="text-sm mb-3">{d}</p>
         <Link
           href={targetHref}
-          className="pointer-events-auto inline-block font-medium underline underline-offset-4 hover:text-[#DB4444] transition"
+          className="pointer-events-auto inline-block font-medium underline underline-offset-4 hover:text-[#7A0026] transition"
         >
           Shop Now
         </Link>

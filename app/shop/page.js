@@ -1,345 +1,734 @@
 "use client";
-import { Suspense, useEffect, useMemo, useState } from "react";
+
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { products as baseProducts } from "@/data/products";
-import ProductCard from "@/components/ProductCard";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  categories,
+  electronicsSubCategories,
+  fashionBrands,
+  phoneBrands,
+  products,
+  womanFashionSubCategories,
+} from "@/data/products";
 
-const CATEGORY_LIST = [
-  "Woman's Fashion",
-  "Men's Fashion",
-  "Electronics",
-  "Home & Lifestyle",
-  "Medicine",
-  "Sports & Outdoor",
-  "Baby's & Toys",
-  "Groceries & Pets",
-  "Health & Beauty",
-];
+const ITEMS_PER_PAGE = 18;
+const CART_STORAGE_KEY = "exclusive_cart_items";
+const LEGACY_CART_KEY = "cart";
+const WISHLIST_STORAGE_KEY = "exclusive_wishlist_items";
 
-const BRANDS_BY_CATEGORY = {
-  Electronics: ["All", "Apple", "Asus", "A4Tech", "Corsair"],
-  "Woman's Fashion": ["All", "Zara", "Mango", "H&M", "Vero Moda"],
-  "Men's Fashion": ["All", "Levi's", "Nike", "Jack & Jones", "Adidas"],
-};
+function readCartFromStorage() {
+  try {
+    const raw =
+      window.localStorage.getItem(CART_STORAGE_KEY) ||
+      window.localStorage.getItem(LEGACY_CART_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    if (Array.isArray(parsed)) return parsed;
+    if (parsed && Array.isArray(parsed.items)) return parsed.items;
+    return [];
+  } catch {
+    return [];
+  }
+}
 
-const categoryProducts = [
-  // Woman's Fashion
-  { id: 301, name: "Floral Pleated Midi Western Dress", price: 54, oldPrice: 68, cat: "Woman's Fashion", brand: "Zara", img: "/products/p6.png", rating: 5, reviews: 88, inStock: true, badge: "-20%" },
-  { id: 302, name: "Belted Satin Wrap Evening Dress", price: 65, oldPrice: 80, cat: "Woman's Fashion", brand: "Mango", img: "/products/p6.png", rating: 5, reviews: 64, inStock: true },
-  { id: 303, name: "Ruffle Sleeve A-Line Western Maxi", price: 59, oldPrice: null, cat: "Woman's Fashion", brand: "H&M", img: "/products/p6.png", rating: 4, reviews: 52, inStock: true },
-  { id: 304, name: "Off-Shoulder Ribbed Knit Bodycon Dress", price: 42, oldPrice: 52, cat: "Woman's Fashion", brand: "Vero Moda", img: "/products/p6.png", rating: 4, reviews: 47, inStock: true },
-  { id: 305, name: "Denim Shirt Western Dress with Belt", price: 49, oldPrice: 60, cat: "Woman's Fashion", brand: "Zara", img: "/products/p6.png", rating: 5, reviews: 73, inStock: true },
-  { id: 306, name: "Chiffon Polka Dot Fit & Flare Dress", price: 46, oldPrice: null, cat: "Woman's Fashion", brand: "Mango", img: "/products/p6.png", rating: 4, reviews: 39, inStock: true },
-  { id: 307, name: "Square Neck Linen Summer Western Dress", price: 38, oldPrice: 48, cat: "Woman's Fashion", brand: "H&M", img: "/products/p6.png", rating: 5, reviews: 91, inStock: true },
-  { id: 308, name: "Layered Tiered Boho Western Dress", price: 58, oldPrice: 70, cat: "Woman's Fashion", brand: "Vero Moda", img: "/products/p6.png", rating: 4, reviews: 44, inStock: false },
+function writeCartToStorage(items) {
+  try {
+    const serialized = JSON.stringify(items);
+    window.localStorage.setItem(CART_STORAGE_KEY, serialized);
+    window.localStorage.setItem(LEGACY_CART_KEY, serialized);
+    queueMicrotask(() => {
+      window.dispatchEvent(new Event("cart-updated"));
+      window.dispatchEvent(new Event("cartUpdated"));
+    });
+  } catch {
+    // ignore storage errors
+  }
+}
 
-  // Men's Fashion
-  { id: 311, name: "Slim Fit Casual Oxford Shirt", price: 44, oldPrice: 55, cat: "Men's Fashion", brand: "Levi's", img: "/products/p7.png", rating: 5, reviews: 105, inStock: true, badge: "-20%" },
-  { id: 312, name: "Men's Classic Crewneck Cotton Tee", price: 25, oldPrice: 32, cat: "Men's Fashion", brand: "Nike", img: "/products/p7.png", rating: 4, reviews: 132, inStock: true },
-  { id: 313, name: "Stretch Chino Formal & Casual Trousers", price: 52, oldPrice: null, cat: "Men's Fashion", brand: "Jack & Jones", img: "/products/p7.png", rating: 5, reviews: 78, inStock: true },
-  { id: 314, name: "Lightweight Zip-Up Bomber Jacket", price: 79, oldPrice: 95, cat: "Men's Fashion", brand: "Adidas", img: "/products/p7.png", rating: 5, reviews: 89, inStock: true },
-  { id: 315, name: "Men's Regular Tapered Denim Jeans", price: 64, oldPrice: 75, cat: "Men's Fashion", brand: "Levi's", img: "/products/p7.png", rating: 4, reviews: 118, inStock: true },
-  { id: 316, name: "Athletic Dri-Fit Polo T-Shirt", price: 36, oldPrice: null, cat: "Men's Fashion", brand: "Nike", img: "/products/p7.png", rating: 4, reviews: 61, inStock: true },
-  { id: 317, name: "Brushed Fleece Pullover Hoodie", price: 56, oldPrice: 68, cat: "Men's Fashion", brand: "Jack & Jones", img: "/products/p7.png", rating: 5, reviews: 95, inStock: true },
-  { id: 318, name: "Smart Linen Blend Resort Shirt", price: 47, oldPrice: null, cat: "Men's Fashion", brand: "Adidas", img: "/products/p7.png", rating: 4, reviews: 43, inStock: false },
+function getSmartPageNumbers(currentPage, totalPages) {
+  if (totalPages <= 4) {
+    return Array.from({ length: totalPages }, (_, i) => i + 1);
+  }
 
-  // Electronics
-  { id: 201, name: "Apple Magic Keyboard - US English", price: 149, oldPrice: 179, cat: "Electronics", brand: "Apple", img: "/products/p2.png", rating: 5, reviews: 94, inStock: true, badge: "Save $30" },
-  { id: 202, name: "Apple Magic Keyboard with Touch ID", price: 199, oldPrice: 229, cat: "Electronics", brand: "Apple", img: "/products/p2.png", rating: 5, reviews: 112, inStock: true, badge: "New" },
-  { id: 203, name: "Apple Magic Wireless Keyboard Pro", price: 169, oldPrice: null, cat: "Electronics", brand: "Apple", img: "/products/p2.png", rating: 4, reviews: 68, inStock: false },
-  { id: 204, name: "Apple Magic Keyboard with Numeric Keypad", price: 189, oldPrice: 210, cat: "Electronics", brand: "Apple", img: "/products/p2.png", rating: 5, reviews: 81, inStock: true },
-  { id: 205, name: "ASUS ROG Strix Scope II 96 Wireless", price: 179, oldPrice: 199, cat: "Electronics", brand: "Asus", img: "/products/p2.png", rating: 5, reviews: 145, inStock: true, badge: "-10%" },
-  { id: 206, name: "ASUS TUF Gaming K1 RGB Keyboard", price: 79, oldPrice: 95, cat: "Electronics", brand: "Asus", img: "/products/p2.png", rating: 4, reviews: 210, inStock: true },
-  { id: 207, name: "ASUS ROG Azoth 75% Custom Mechanical", price: 249, oldPrice: 279, cat: "Electronics", brand: "Asus", img: "/products/p2.png", rating: 5, reviews: 173, inStock: true },
-  { id: 208, name: "ASUS ROG Falchion RX Low Profile", price: 159, oldPrice: null, cat: "Electronics", brand: "Asus", img: "/products/p2.png", rating: 4, reviews: 59, inStock: true },
-  { id: 209, name: "A4Tech Bloody B820R Optical Mechanical", price: 69, oldPrice: 85, cat: "Electronics", brand: "A4Tech", img: "/products/p2.png", rating: 4, reviews: 320, inStock: true, badge: "Hot" },
-  { id: 210, name: "A4Tech Bloody S510R RGB Gaming Keyboard", price: 55, oldPrice: null, cat: "Electronics", brand: "A4Tech", img: "/products/p2.png", rating: 4, reviews: 190, inStock: true },
-  { id: 211, name: "A4Tech FB35C Wireless Multi-Device", price: 39, oldPrice: 49, cat: "Electronics", brand: "A4Tech", img: "/products/p2.png", rating: 5, reviews: 244, inStock: true },
-  { id: 212, name: "A4Tech KV-300H Slim USB Keyboard", price: 29, oldPrice: null, cat: "Electronics", brand: "A4Tech", img: "/products/p2.png", rating: 4, reviews: 156, inStock: false },
-  { id: 213, name: "Corsair K70 RGB PRO Mechanical Gaming", price: 169, oldPrice: 199, cat: "Electronics", brand: "Corsair", img: "/products/p2.png", rating: 5, reviews: 289, inStock: true, badge: "-15%" },
-  { id: 214, name: "Corsair K65 PRO MINI 65% RGB", price: 129, oldPrice: 149, cat: "Electronics", brand: "Corsair", img: "/products/p2.png", rating: 5, reviews: 134, inStock: true },
-  { id: 215, name: "Corsair K100 AIR Wireless Mechanical", price: 229, oldPrice: 259, cat: "Electronics", brand: "Corsair", img: "/products/p2.png", rating: 5, reviews: 97, inStock: true },
-  { id: 216, name: "Corsair K55 RGB PRO XT Gaming Keyboard", price: 75, oldPrice: null, cat: "Electronics", brand: "Corsair", img: "/products/p2.png", rating: 4, reviews: 205, inStock: true },
+  if (currentPage <= 2) {
+    return [1, 2, 3, "...", totalPages];
+  }
 
-  // Home & Lifestyle
-  { id: 321, name: "Minimalist Ceramic Table Lamp", price: 48, oldPrice: 60, cat: "Home & Lifestyle", img: "/products/p8.png", rating: 5, reviews: 67, inStock: true },
-  { id: 322, name: "Aroma Essential Oil Diffuser", price: 34, oldPrice: 42, cat: "Home & Lifestyle", img: "/products/p8.png", rating: 4, reviews: 93, inStock: true },
-  { id: 323, name: "Cotton Waffle Throw Blanket", price: 45, oldPrice: null, cat: "Home & Lifestyle", img: "/products/p8.png", rating: 5, reviews: 54, inStock: true },
-  { id: 324, name: "Airtight Glass Kitchen Storage Set", price: 39, oldPrice: 49, cat: "Home & Lifestyle", img: "/products/p8.png", rating: 4, reviews: 81, inStock: true },
+  if (currentPage >= totalPages - 1) {
+    return [1, "...", totalPages - 2, totalPages - 1, totalPages];
+  }
 
-  // Medicine
-  { id: 331, name: "Daily Multivitamin & Mineral Tablets", price: 18, oldPrice: 24, cat: "Medicine", img: "/products/p1.png", rating: 5, reviews: 120, inStock: true },
-  { id: 332, name: "Vitamin C 1000mg Immunity Support", price: 15, oldPrice: null, cat: "Medicine", img: "/products/p1.png", rating: 4, reviews: 98, inStock: true },
-  { id: 333, name: "Digital Infrared Forehead Thermometer", price: 29, oldPrice: 36, cat: "Medicine", img: "/products/p1.png", rating: 5, reviews: 76, inStock: true },
-  { id: 334, name: "First Aid Travel Emergency Kit", price: 22, oldPrice: null, cat: "Medicine", img: "/products/p1.png", rating: 4, reviews: 51, inStock: true },
-
-  // Sports & Outdoor
-  { id: 341, name: "Non-Slip Pro Yoga & Fitness Mat", price: 32, oldPrice: 40, cat: "Sports & Outdoor", img: "/products/p11.png", rating: 5, reviews: 110, inStock: true },
-  { id: 342, name: "Insulated Stainless Steel Sports Bottle", price: 24, oldPrice: null, cat: "Sports & Outdoor", img: "/products/p11.png", rating: 4, reviews: 142, inStock: true },
-  { id: 343, name: "Adjustable Resistance Bands Set", price: 27, oldPrice: 35, cat: "Sports & Outdoor", img: "/products/p11.png", rating: 5, reviews: 84, inStock: true },
-  { id: 344, name: "Lightweight Camping & Trekking Backpack", price: 59, oldPrice: 72, cat: "Sports & Outdoor", img: "/products/p11.png", rating: 4, reviews: 63, inStock: true },
-
-  // Baby's & Toys
-  { id: 351, name: "Wooden Montessori Stacking Blocks", price: 28, oldPrice: 35, cat: "Baby's & Toys", img: "/products/p10.png", rating: 5, reviews: 87, inStock: true },
-  { id: 352, name: "Soft Plush Teddy Bear for Kids", price: 21, oldPrice: null, cat: "Baby's & Toys", img: "/products/p10.png", rating: 5, reviews: 119, inStock: true },
-  { id: 353, name: "Baby Silicone Feeding Bib & Bowl Set", price: 26, oldPrice: 32, cat: "Baby's & Toys", img: "/products/p10.png", rating: 4, reviews: 72, inStock: true },
-  { id: 354, name: "Interactive STEM Building Toy Kit", price: 37, oldPrice: 45, cat: "Baby's & Toys", img: "/products/p10.png", rating: 5, reviews: 94, inStock: true },
-
-  // Groceries & Pets
-  { id: 361, name: "Organic Extra Virgin Olive Oil 1L", price: 23, oldPrice: 28, cat: "Groceries & Pets", img: "/products/p9.png", rating: 5, reviews: 154, inStock: true },
-  { id: 362, name: "Premium Roasted Arabica Coffee Beans", price: 19, oldPrice: null, cat: "Groceries & Pets", img: "/products/p9.png", rating: 5, reviews: 128, inStock: true },
-  { id: 363, name: "High-Protein Dry Dog & Cat Food Bag", price: 35, oldPrice: 42, cat: "Groceries & Pets", img: "/products/p9.png", rating: 4, reviews: 102, inStock: true },
-  { id: 364, name: "Pet Interactive Ball & Treat Toy", price: 16, oldPrice: null, cat: "Groceries & Pets", img: "/products/p9.png", rating: 4, reviews: 66, inStock: true },
-
-  // Health & Beauty
-  { id: 371, name: "Hydrating Hyaluronic Acid Face Serum", price: 29, oldPrice: 36, cat: "Health & Beauty", img: "/products/p12.png", rating: 5, reviews: 165, inStock: true },
-  { id: 372, name: "SPF 50+ Broad Spectrum Sun Cream", price: 24, oldPrice: 30, cat: "Health & Beauty", img: "/products/p12.png", rating: 5, reviews: 141, inStock: true },
-  { id: 373, name: "Gentle Botanical Cleanser & Toner", price: 21, oldPrice: null, cat: "Health & Beauty", img: "/products/p12.png", rating: 4, reviews: 89, inStock: true },
-  { id: 374, name: "Argan & Keratin Hair Repair Oil", price: 26, oldPrice: 33, cat: "Health & Beauty", img: "/products/p12.png", rating: 5, reviews: 112, inStock: true },
-];
-
-function normalizeCategoryName(raw) {
-  if (!raw) return "Woman's Fashion";
-  const clean = decodeURIComponent(raw).toLowerCase().replace(/[^a-z]/g, "");
-  const matched = CATEGORY_LIST.find(
-    (c) => c.toLowerCase().replace(/[^a-z]/g, "") === clean
-  );
-  return matched || "Woman's Fashion";
+  return [
+    1,
+    "...",
+    currentPage - 1,
+    currentPage,
+    currentPage + 1,
+    "...",
+    totalPages,
+  ];
 }
 
 function ShopContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
-  const queryCat = searchParams.get("cat") || searchParams.get("category");
 
-  const [activeCategory, setActiveCategory] = useState(() =>
-    normalizeCategoryName(queryCat)
-  );
-  const [selectedBrand, setSelectedBrand] = useState("All");
-  const [inStockOnly, setInStockOnly] = useState(false);
-  const [maxPrice, setMaxPrice] = useState(300);
-  const [showCount, setShowCount] = useState(16);
+  const initialCategory = searchParams.get("cat") || "All";
+  const initialSubCategory = searchParams.get("sub") || "All";
+  const initialBrand = searchParams.get("brand") || "All";
+  const initialSearch = searchParams.get("q") || "";
+
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [selectedSubCategory, setSelectedSubCategory] =
+    useState(initialSubCategory);
+  const [selectedBrand, setSelectedBrand] = useState(initialBrand);
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
+  const [maxPrice, setMaxPrice] = useState(3500);
   const [sortBy, setSortBy] = useState("default");
+  const [perPage, setPerPage] = useState(ITEMS_PER_PAGE);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [cartItems, setCartItems] = useState([]);
+  const [wishlistItems, setWishlistItems] = useState([]);
 
   useEffect(() => {
-    const incoming = searchParams.get("cat") || searchParams.get("category");
-    if (incoming) {
-      setActiveCategory(normalizeCategoryName(incoming));
-      setSelectedBrand("All");
-    }
-  }, [searchParams]);
+    setCartItems(readCartFromStorage());
 
-  const allProducts = useMemo(() => {
-    const normalizedBase = (baseProducts || []).map((item, idx) => ({
-      ...item,
-      img: item.img || `/products/p${(idx % 16) + 1}.png`,
-      cat: item.cat || "Electronics",
-      inStock: item.inStock !== false,
-    }));
-    return [...categoryProducts, ...normalizedBase];
+    try {
+      const rawWish = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
+      const parsedWish = rawWish ? JSON.parse(rawWish) : [];
+      setWishlistItems(Array.isArray(parsedWish) ? parsedWish : []);
+    } catch {
+      setWishlistItems([]);
+    }
   }, []);
 
-  const availableBrands = BRANDS_BY_CATEGORY[activeCategory] || [];
+  useEffect(() => {
+    const cat = searchParams.get("cat") || "All";
+    const sub = searchParams.get("sub") || "All";
+    const brand = searchParams.get("brand") || "All";
+    const q = searchParams.get("q") || "";
 
-  const filtered = useMemo(() => {
-    let list = allProducts.filter((p) => {
-      if (p.cat !== activeCategory) return false;
+    setSelectedCategory(cat);
+    setSelectedSubCategory(sub);
+    setSelectedBrand(brand);
+    setSearchQuery(q);
+    setCurrentPage(1);
+  }, [searchParams]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [
+    selectedCategory,
+    selectedSubCategory,
+    selectedBrand,
+    searchQuery,
+    maxPrice,
+    sortBy,
+    perPage,
+  ]);
+
+  const updateUrlFilters = (nextCat, nextSub, nextBrand, nextQ) => {
+    const params = new URLSearchParams();
+    if (nextCat && nextCat !== "All") params.set("cat", nextCat);
+    if (nextSub && nextSub !== "All") params.set("sub", nextSub);
+    if (nextBrand && nextBrand !== "All") params.set("brand", nextBrand);
+    if (nextQ && nextQ.trim() !== "") params.set("q", nextQ.trim());
+
+    const queryString = params.toString();
+    router.push(queryString ? `/shop?${queryString}` : "/shop");
+  };
+
+  const handleSelectCategory = (cat) => {
+    setSelectedCategory(cat);
+    setSelectedSubCategory("All");
+    setSelectedBrand("All");
+    updateUrlFilters(cat, "All", "All", searchQuery);
+  };
+
+  const handleSelectSubCategory = (sub) => {
+    setSelectedSubCategory(sub);
+    setSelectedBrand("All");
+    updateUrlFilters(selectedCategory, sub, "All", searchQuery);
+  };
+
+  const handleSelectBrand = (brand) => {
+    setSelectedBrand(brand);
+    updateUrlFilters(selectedCategory, selectedSubCategory, brand, searchQuery);
+  };
+
+  const handleResetFilters = () => {
+    setSelectedCategory("All");
+    setSelectedSubCategory("All");
+    setSelectedBrand("All");
+    setSearchQuery("");
+    setMaxPrice(3500);
+    setSortBy("default");
+    setPerPage(ITEMS_PER_PAGE);
+    setCurrentPage(1);
+    router.push("/shop");
+  };
+
+  const handleAddToCart = (item) => {
+    const idx = cartItems.findIndex((p) => String(p.id) === String(item.id));
+    let next;
+    if (idx > -1) {
+      next = [...cartItems];
+      next[idx] = {
+        ...next[idx],
+        quantity: (next[idx].quantity || 1) + 1,
+      };
+    } else {
+      next = [...cartItems, { ...item, quantity: 1 }];
+    }
+    setCartItems(next);
+    writeCartToStorage(next);
+  };
+
+  const handleToggleWishlist = (item) => {
+    const exists = wishlistItems.some((w) => String(w.id) === String(item.id));
+    const next = exists
+      ? wishlistItems.filter((w) => String(w.id) !== String(item.id))
+      : [...wishlistItems, item];
+    setWishlistItems(next);
+    try {
+      window.localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(next));
+      queueMicrotask(() => {
+        window.dispatchEvent(new Event("wishlist-updated"));
+      });
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const filteredProducts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+
+    const list = products.filter((item) => {
       if (
-        availableBrands.length > 0 &&
-        selectedBrand !== "All" &&
-        p.brand !== selectedBrand
+        selectedCategory &&
+        selectedCategory !== "All" &&
+        item.category !== selectedCategory
       ) {
         return false;
       }
-      if (inStockOnly && !p.inStock) return false;
-      if (Number(p.price) > Number(maxPrice)) return false;
+
+      if (
+        (selectedCategory === "Woman's Fashion" ||
+          selectedCategory === "Electronics") &&
+        selectedSubCategory &&
+        selectedSubCategory !== "All" &&
+        item.subCategory !== selectedSubCategory
+      ) {
+        return false;
+      }
+
+      if (
+        selectedBrand &&
+        selectedBrand !== "All" &&
+        item.brand !== selectedBrand
+      ) {
+        return false;
+      }
+
+      if (typeof item.price === "number" && item.price > maxPrice) {
+        return false;
+      }
+
+      if (q) {
+        const hay = `${item.name || ""} ${item.brand || ""} ${
+          item.category || ""
+        } ${item.subCategory || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+
       return true;
     });
 
+    const sorted = [...list];
     if (sortBy === "price-low") {
-      list = [...list].sort((a, b) => Number(a.price) - Number(b.price));
+      sorted.sort((a, b) => a.price - b.price);
     } else if (sortBy === "price-high") {
-      list = [...list].sort((a, b) => Number(b.price) - Number(a.price));
+      sorted.sort((a, b) => b.price - a.price);
+    } else if (sortBy === "rating") {
+      sorted.sort((a, b) => (b.rating || 0) - (a.rating || 0));
     }
 
-    return list;
+    return sorted;
   }, [
-    allProducts,
-    activeCategory,
-    availableBrands.length,
+    selectedCategory,
+    selectedSubCategory,
     selectedBrand,
-    inStockOnly,
+    searchQuery,
     maxPrice,
     sortBy,
   ]);
 
-  const visibleProducts = filtered.slice(0, showCount);
+  const totalItems = filteredProducts.length;
+  const effectivePerPage = perPage === "all" ? Math.max(totalItems, 1) : perPage;
+  const totalPages = Math.max(1, Math.ceil(totalItems / effectivePerPage));
+  const safePage = Math.min(currentPage, totalPages);
+
+  const paginatedProducts = useMemo(() => {
+    if (perPage === "all") return filteredProducts;
+    const start = (safePage - 1) * effectivePerPage;
+    return filteredProducts.slice(start, start + effectivePerPage);
+  }, [filteredProducts, perPage, safePage, effectivePerPage]);
+
+  const paginationItems = useMemo(
+    () => getSmartPageNumbers(safePage, totalPages),
+    [safePage, totalPages]
+  );
+
+  const goToPage = (page) => {
+    const next = Math.max(1, Math.min(page, totalPages));
+    setCurrentPage(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const isInWishlist = (id) =>
+    wishlistItems.some((item) => String(item.id) === String(id));
+
+  const headingTitle =
+    selectedCategory === "Electronics" &&
+    selectedSubCategory === "Phone" &&
+    selectedBrand !== "All"
+      ? selectedBrand
+      : (selectedCategory === "Woman's Fashion" ||
+          selectedCategory === "Electronics") &&
+        selectedSubCategory !== "All"
+      ? selectedSubCategory
+      : selectedCategory === "All"
+      ? "All Products"
+      : selectedCategory;
+
+  const showPhoneBreadcrumbBrands =
+    selectedCategory === "Electronics" && selectedSubCategory === "Phone";
 
   return (
-    <div className="wrap py-10">
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-8 text-sm text-black/70">
-        <div className="flex items-center gap-2">
-          <Link href="/" className="hover:text-black">Home</Link>
+    <div
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
+      style={{ backgroundColor: "#F3F3F4" }}
+    >
+      <div className="mb-6 grid grid-cols-1 lg:grid-cols-4 items-center gap-4">
+        <div className="lg:col-span-1 text-sm text-gray-500 flex flex-wrap items-center gap-1.5">
+          <Link href="/" className="hover:text-black">
+            Home
+          </Link>
           <span>/</span>
-          <span className="text-black font-medium">{activeCategory}</span>
-          {selectedBrand !== "All" && (
+          <Link href="/shop" className="hover:text-black">
+            Shop
+          </Link>
+          {selectedCategory !== "All" && (
             <>
               <span>/</span>
-              <span className="text-black font-medium">{selectedBrand}</span>
+              <span className="text-gray-800">{selectedCategory}</span>
             </>
           )}
+          {(selectedCategory === "Woman's Fashion" ||
+            selectedCategory === "Electronics") &&
+            selectedSubCategory !== "All" && (
+              <>
+                <span>/</span>
+                <span className="text-[#7A0026] font-medium">
+                  {selectedSubCategory}
+                </span>
+              </>
+            )}
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-8 items-start">
-        <aside className="space-y-6">
-          <div className="border border-black/15 rounded-lg p-5 bg-white">
-            <h2 className="font-semibold text-base mb-4">Categories</h2>
-            <div className="flex flex-col gap-1.5">
-              {CATEGORY_LIST.map((catName) => {
-                const isSelected = activeCategory === catName;
+        <div className="lg:col-span-3 flex items-center justify-center">
+          {showPhoneBreadcrumbBrands && (
+            <div className="flex flex-wrap items-center justify-center gap-2 bg-[#F3F3F4] border border-gray-300/80 rounded-full px-3.5 py-1.5">
+              {phoneBrands.map((brand) => {
+                const active = selectedBrand === brand;
                 return (
                   <button
-                    key={catName}
+                    key={brand}
                     type="button"
-                    onClick={() => {
-                      setActiveCategory(catName);
-                      setSelectedBrand("All");
-                    }}
-                    className={`w-full text-left px-3.5 py-2.5 rounded border text-sm font-medium transition flex items-center justify-between ${
-                      isSelected
-                        ? "bg-[#DB4444] text-white border-[#DB4444]"
-                        : "bg-white text-black border-black/15 hover:border-[#DB4444] hover:text-[#DB4444]"
+                    onClick={() => handleSelectBrand(brand)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition ${
+                      active
+                        ? "bg-[#7A0026] text-white border-[#7A0026] shadow-xs"
+                        : "bg-[#F3F3F4] text-gray-700 border-gray-300 hover:border-[#7A0026] hover:text-[#7A0026]"
                     }`}
                   >
-                    <span>{catName}</span>
-                    <span className="text-xs opacity-80">→</span>
+                    {brand}
                   </button>
                 );
               })}
             </div>
-          </div>
+          )}
+        </div>
+      </div>
 
-          {availableBrands.length > 0 && (
-            <div className="border border-black/15 rounded-lg p-5 bg-white">
-              <h2 className="font-semibold text-base mb-4">{activeCategory} Brands</h2>
-              <div className="flex flex-col gap-2">
-                {availableBrands.map((brand) => {
-                  const active = selectedBrand === brand;
-                  return (
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <aside className="lg:col-span-1 space-y-6">
+          <div className="border border-gray-300/80 rounded-md p-4 bg-[#F3F3F4]">
+            <h2 className="font-semibold text-base text-gray-900 mb-3">
+              Categories
+            </h2>
+            <ul className="space-y-1.5">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleSelectCategory("All")}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded text-sm text-left transition ${
+                    selectedCategory === "All"
+                      ? "bg-[#7A0026] text-white font-medium"
+                      : "text-gray-700 hover:bg-black/5"
+                  }`}
+                >
+                  <span>All Products</span>
+                  <span>→</span>
+                </button>
+              </li>
+              {categories.map((cat) => {
+                const active = selectedCategory === cat;
+                return (
+                  <li key={cat}>
                     <button
-                      key={brand}
                       type="button"
-                      onClick={() => setSelectedBrand(brand)}
-                      className={`w-full text-left px-3.5 py-2.5 rounded border text-sm font-medium transition flex items-center justify-between ${
+                      onClick={() => handleSelectCategory(cat)}
+                      className={`w-full flex items-center justify-between px-3 py-2 rounded text-sm text-left transition ${
                         active
-                          ? "bg-[#DB4444] text-white border-[#DB4444]"
-                          : "bg-white text-black border-black/15 hover:border-[#DB4444] hover:text-[#DB4444]"
+                          ? "bg-[#7A0026] text-white font-medium"
+                          : "text-gray-700 hover:bg-black/5"
                       }`}
                     >
-                      <span>{brand}</span>
-                      <span className="text-xs opacity-80">→</span>
+                      <span>{cat}</span>
+                      <span>→</span>
                     </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          {selectedCategory === "Electronics" && (
+            <div className="border border-gray-300/80 rounded-md p-4 bg-[#F3F3F4]">
+              <h2 className="font-semibold text-base text-gray-900 mb-3">
+                Electronics Items
+              </h2>
+              <ul className="space-y-1.5">
+                {electronicsSubCategories.map((sub) => {
+                  const active = selectedSubCategory === sub;
+                  return (
+                    <li key={sub}>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectSubCategory(sub)}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded text-sm text-left transition ${
+                          active
+                            ? "bg-[#7A0026] text-white font-medium"
+                            : "text-gray-700 hover:bg-black/5"
+                        }`}
+                      >
+                        <span>{sub}</span>
+                        <span>→</span>
+                      </button>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </div>
           )}
 
-          <div className="border border-black/15 rounded-lg p-5 bg-white">
-            <h2 className="font-semibold text-base mb-4">Price Range</h2>
+          {selectedCategory === "Woman's Fashion" && (
+            <div className="border border-gray-300/80 rounded-md p-4 bg-[#F3F3F4]">
+              <h2 className="font-semibold text-base text-gray-900 mb-3">
+                Woman&apos;s Fashion Items
+              </h2>
+              <ul className="space-y-1.5">
+                {womanFashionSubCategories.map((sub) => {
+                  const active = selectedSubCategory === sub;
+                  return (
+                    <li key={sub}>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectSubCategory(sub)}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded text-sm text-left transition ${
+                          active
+                            ? "bg-[#7A0026] text-white font-medium"
+                            : "text-gray-700 hover:bg-black/5"
+                        }`}
+                      >
+                        <span>{sub}</span>
+                        <span>→</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+
+          {selectedCategory === "Woman's Fashion" && (
+            <div className="border border-gray-300/80 rounded-md p-4 bg-[#F3F3F4]">
+              <h2 className="font-semibold text-base text-gray-900 mb-3">
+                Woman&apos;s Fashion Brands
+              </h2>
+              <ul className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
+                {fashionBrands.map((brand) => {
+                  const active = selectedBrand === brand;
+                  return (
+                    <li key={brand}>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectBrand(brand)}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded text-sm text-left transition ${
+                          active
+                            ? "bg-[#7A0026] text-white font-medium"
+                            : "text-gray-700 hover:bg-black/5"
+                        }`}
+                      >
+                        <span>{brand}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+
+          <div className="border border-gray-300/80 rounded-md p-4 bg-[#F3F3F4]">
+            <div className="flex items-center justify-between mb-2">
+              <h2 className="font-semibold text-base text-gray-900">
+                Price Range
+              </h2>
+              <span className="text-xs font-medium text-[#7A0026]">
+                Up to ${maxPrice}
+              </span>
+            </div>
             <input
               type="range"
-              min={10}
-              max={300}
+              min={20}
+              max={3500}
+              step={10}
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
-              className="w-full accent-[#DB4444] cursor-pointer"
+              className="w-full accent-[#7A0026] cursor-pointer"
             />
-            <div className="grid grid-cols-2 gap-3 mt-4 text-sm">
-              <div className="border border-black/20 rounded px-3 py-2 text-center font-medium">$0</div>
-              <div className="border border-black/20 rounded px-3 py-2 text-center font-medium">${maxPrice}</div>
-            </div>
-          </div>
-
-          <div className="border border-black/15 rounded-lg p-5 bg-white">
-            <h2 className="font-semibold text-base mb-4">Availability</h2>
-            <label className="flex items-center gap-3 text-sm cursor-pointer">
-              <input
-                type="checkbox"
-                checked={inStockOnly}
-                onChange={(e) => setInStockOnly(e.target.checked)}
-                className="w-4 h-4 accent-[#DB4444]"
-              />
-              <span>In Stock Only</span>
-            </label>
           </div>
         </aside>
 
-        <main>
-          <div className="border border-black/15 rounded-lg px-5 py-4 mb-6 bg-white flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <h1 className="text-xl font-semibold">
-                {selectedBrand === "All" ? activeCategory : `${activeCategory} - ${selectedBrand}`}
+        <main className="lg:col-span-3">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 mb-6 border-b border-gray-300/80">
+            <div className="flex items-baseline gap-3">
+              <h1 className="text-2xl font-bold text-gray-900">
+                {headingTitle}
               </h1>
-              <span className="text-xs px-2.5 py-1 rounded bg-black/5 text-black/70">
-                {filtered.length} items
+              <span className="text-sm text-gray-600 bg-black/5 px-2.5 py-0.5 rounded-full">
+                {totalItems} items
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-sm">
-              <label className="flex items-center gap-2">
-                <span className="text-black/70">Show:</span>
+            <div className="flex flex-wrap items-center gap-3 text-sm">
+              <label className="flex items-center gap-2 text-gray-700">
+                <span>Show:</span>
                 <select
-                  value={showCount}
-                  onChange={(e) => setShowCount(Number(e.target.value))}
-                  className="border border-black/25 rounded px-3 py-1.5 bg-white outline-none"
+                  value={perPage}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setPerPage(val === "all" ? "all" : Number(val));
+                  }}
+                  className="border border-gray-300 rounded px-2.5 py-1.5 bg-[#F3F3F4] text-gray-900"
                 >
-                  <option value={8}>8</option>
-                  <option value={16}>16</option>
-                  <option value={20}>20</option>
-                  <option value={32}>32</option>
+                  <option value={18}>18</option>
+                  <option value={36}>36</option>
+                  <option value="all">All</option>
                 </select>
               </label>
 
-              <label className="flex items-center gap-2">
-                <span className="text-black/70">Sort By:</span>
+              <label className="flex items-center gap-2 text-gray-700">
+                <span>Sort By:</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="border border-black/25 rounded px-3 py-1.5 bg-white outline-none"
+                  className="border border-gray-300 rounded px-2.5 py-1.5 bg-[#F3F3F4] text-gray-900"
                 >
                   <option value="default">Default</option>
                   <option value="price-low">Price: Low to High</option>
                   <option value="price-high">Price: High to Low</option>
+                  <option value="rating">Top Rated</option>
                 </select>
               </label>
             </div>
           </div>
 
-          {visibleProducts.length === 0 ? (
-            <div className="border border-black/15 rounded-lg p-12 text-center bg-white">
-              <p className="text-base font-medium mb-3">
-                No matching products found for {activeCategory}.
+          {totalItems === 0 ? (
+            <div className="border border-gray-300/80 rounded-lg p-12 text-center bg-[#F3F3F4]">
+              <p className="text-gray-600 mb-4">
+                No products found matching your current filter selection.
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  setSelectedBrand("All");
-                  setInStockOnly(false);
-                  setMaxPrice(300);
-                }}
-                className="btn-red px-6 py-2.5 rounded text-sm"
+                onClick={handleResetFilters}
+                className="px-5 py-2.5 rounded bg-[#7A0026] text-white text-sm font-medium hover:bg-[#5E001D] transition"
               >
                 Reset Filters
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
-              {visibleProducts.map((p) => (
-                <ProductCard key={p.id} p={p} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                {paginatedProducts.map((item) => {
+                  const discount =
+                    item.old && item.old > item.price
+                      ? Math.round(((item.old - item.price) / item.old) * 100)
+                      : null;
+                  const wishlisted = isInWishlist(item.id);
+
+                  return (
+                    <div
+                      key={item.id}
+                      style={{ backgroundColor: "#F7F7F7" }}
+                      className="group border border-gray-300/80 rounded-md overflow-hidden flex flex-col justify-between hover:shadow-md transition"
+                    >
+                      <div>
+                        <div
+                          style={{ backgroundColor: "#F7F7F7" }}
+                          className="relative h-56 flex items-center justify-center p-0 overflow-hidden"
+                        >
+                          {discount && (
+                            <span className="absolute top-3 left-3 bg-[#7A0026] text-white text-xs font-medium px-2.5 py-1 rounded z-10">
+                              -{discount}%
+                            </span>
+                          )}
+
+                          <div className="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                            <button
+                              type="button"
+                              onClick={() => handleToggleWishlist(item)}
+                              aria-label="Toggle wishlist"
+                              style={{ backgroundColor: "#F7F7F7" }}
+                              className={`w-8 h-8 rounded-full flex items-center justify-center border transition ${
+                                wishlisted
+                                  ? "!bg-[#7A0026] text-white border-[#7A0026]"
+                                  : "text-gray-800 border-gray-300 hover:bg-black/5"
+                              }`}
+                            >
+                              ♥
+                            </button>
+                            <Link
+                              href={`/product/${item.id}`}
+                              aria-label="View product"
+                              style={{ backgroundColor: "#F7F7F7" }}
+                              className="w-8 h-8 rounded-full text-gray-800 border border-gray-300 flex items-center justify-center hover:bg-black/5 transition text-xs font-semibold"
+                            >
+                              ◎
+                            </Link>
+                          </div>
+
+                          <Link
+                            href={`/product/${item.id}`}
+                            style={{ backgroundColor: "#F7F7F7" }}
+                            className="w-full h-full flex items-center justify-center"
+                          >
+                            <img
+                              src={item.img}
+                              alt={item.name}
+                              className="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"
+                            />
+                          </Link>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => handleAddToCart(item)}
+                          className="w-full py-2.5 bg-black text-white text-sm font-medium hover:bg-[#7A0026] transition"
+                        >
+                          Add To Cart
+                        </button>
+                      </div>
+
+                      <div
+                        style={{ backgroundColor: "#F7F7F7" }}
+                        className="p-4 space-y-1.5"
+                      >
+                        <Link
+                          href={`/product/${item.id}`}
+                          className="block font-medium text-gray-900 hover:text-[#7A0026] line-clamp-1"
+                        >
+                          {item.name}
+                        </Link>
+
+                        <div className="flex items-center gap-2 text-sm">
+                          <span className="font-semibold text-[#7A0026]">
+                            ${item.price}
+                          </span>
+                          {item.old && (
+                            <span className="text-gray-500 line-through">
+                              ${item.old}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-1.5 text-xs text-gray-600">
+                          <span className="text-amber-400">
+                            {"★".repeat(item.rating || 4)}
+                            {"☆".repeat(Math.max(0, 5 - (item.rating || 4)))}
+                          </span>
+                          <span>({item.reviews || 0})</span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {perPage !== "all" && totalPages > 1 && (
+                <div className="mt-10 flex items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => goToPage(safePage - 1)}
+                    disabled={safePage === 1}
+                    className="px-4 h-10 rounded border border-gray-300 bg-[#F3F3F4] text-sm font-medium text-gray-800 hover:bg-black/5 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                  >
+                    Prev
+                  </button>
+
+                  {paginationItems.map((entry, idx) => {
+                    if (entry === "...") {
+                      return (
+                        <span
+                          key={`dots-${idx}`}
+                          className="min-w-[32px] h-10 flex items-center justify-center text-sm text-gray-500 select-none"
+                        >
+                          ...
+                        </span>
+                      );
+                    }
+
+                    const pageNumber = entry;
+                    const active = pageNumber === safePage;
+
+                    return (
+                      <button
+                        key={pageNumber}
+                        type="button"
+                        onClick={() => goToPage(pageNumber)}
+                        className={`min-w-[40px] h-10 px-3 rounded border text-sm font-medium transition ${
+                          active
+                            ? "bg-[#7A0026] text-white border-[#7A0026]"
+                            : "bg-[#F3F3F4] text-gray-800 border-gray-300 hover:bg-black/5"
+                        }`}
+                      >
+                        {pageNumber}
+                      </button>
+                    );
+                  })}
+
+                  <button
+                    type="button"
+                    onClick={() => goToPage(safePage + 1)}
+                    disabled={safePage === totalPages}
+                    className="px-4 h-10 rounded border border-gray-300 bg-[#F3F3F4] text-sm font-medium text-gray-800 hover:bg-black/5 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                  >
+                    Next
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </main>
       </div>
@@ -349,7 +738,13 @@ function ShopContent() {
 
 export default function ShopPage() {
   return (
-    <Suspense fallback={<div className="wrap py-10 text-sm">Loading...</div>}>
+    <Suspense
+      fallback={
+        <div className="max-w-7xl mx-auto px-4 py-12 text-center text-gray-600">
+          Loading products...
+        </div>
+      }
+    >
       <ShopContent />
     </Suspense>
   );

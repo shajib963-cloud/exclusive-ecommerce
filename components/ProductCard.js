@@ -40,14 +40,17 @@ export default function ProductCard({ p, colors = false }) {
   };
 
   return (
-    <div className="group flex flex-col">
-      <div className="relative bg-[#F5F5F5] rounded h-[250px] flex items-center justify-center p-6 overflow-hidden">
+    <div className="group flex flex-col bg-white rounded-md border border-gray-200 overflow-hidden transition hover:border-gray-300">
+      <div
+        style={{ backgroundColor: "#F4F4F4" }}
+        className="relative h-[250px] flex items-center justify-center p-5 overflow-hidden"
+      >
         {discountLabel && (
           <span
-            className={`absolute top-3 left-3 text-white text-xs px-3 py-1 rounded z-10 ${
+            className={`absolute top-3 left-3 text-xs px-2.5 py-1 rounded z-10 ${
               discountLabel === "New" || discountLabel === "NEW"
                 ? "bg-[#00FF66] text-black font-medium"
-                : "bg-[#DB4444]"
+                : "bg-[#7A0026] text-white"
             }`}
           >
             {discountLabel}
@@ -63,8 +66,10 @@ export default function ProductCard({ p, colors = false }) {
               e.stopPropagation();
               setLiked((prev) => !prev);
             }}
-            className={`w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm transition ${
-              liked ? "text-[#DB4444]" : "text-black hover:bg-[#DB4444] hover:text-white"
+            className={`w-8 h-8 rounded-full bg-white flex items-center justify-center border border-gray-200 transition ${
+              liked
+                ? "text-[#7A0026] border-[#7A0026]"
+                : "text-gray-800 hover:bg-[#7A0026] hover:text-white hover:border-[#7A0026]"
             }`}
           >
             <svg
@@ -84,7 +89,7 @@ export default function ProductCard({ p, colors = false }) {
           <Link
             href={productHref}
             aria-label={`View ${p.name}`}
-            className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow-sm hover:bg-[#DB4444] hover:text-white transition"
+            className="w-8 h-8 rounded-full bg-white text-gray-800 border border-gray-200 flex items-center justify-center hover:bg-[#7A0026] hover:text-white hover:border-[#7A0026] transition"
           >
             <svg
               viewBox="0 0 24 24"
@@ -106,7 +111,7 @@ export default function ProductCard({ p, colors = false }) {
           <img
             src={imgSrc}
             alt={p.name}
-            className="max-h-[180px] w-auto object-contain group-hover:scale-105 transition duration-300"
+            className="max-h-[185px] w-auto object-contain group-hover:scale-105 transition duration-300"
           />
         </Link>
 
@@ -115,26 +120,26 @@ export default function ProductCard({ p, colors = false }) {
           onClick={handleAddToCart}
           className={`absolute bottom-0 inset-x-0 text-white text-sm font-medium py-2.5 text-center transition duration-200 ${
             added
-              ? "bg-[#DB4444] opacity-100 translate-y-0"
-              : "bg-black hover:bg-[#DB4444] opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0"
+              ? "bg-[#7A0026] opacity-100 translate-y-0"
+              : "bg-black hover:bg-[#7A0026] opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0"
           }`}
         >
           {added ? "Added To Cart" : "Add To Cart"}
         </button>
       </div>
 
-      <div className="pt-4 flex flex-col gap-1.5">
+      <div className="p-4 bg-white flex flex-col gap-1.5">
         <Link
           href={productHref}
-          className="font-medium text-base text-black hover:text-[#DB4444] transition line-clamp-1"
+          className="font-medium text-base text-gray-900 hover:text-[#7A0026] transition line-clamp-1"
         >
           {p.name}
         </Link>
 
         <div className="flex items-center gap-3 text-sm font-medium">
-          <span className="text-[#DB4444]">${p.price}</span>
+          <span className="text-[#7A0026]">${p.price}</span>
           {p.oldPrice && (
-            <span className="line-through text-black/50">${p.oldPrice}</span>
+            <span className="line-through text-gray-400">${p.oldPrice}</span>
           )}
         </div>
 
@@ -144,12 +149,12 @@ export default function ProductCard({ p, colors = false }) {
               <span key={star}>{star <= rating ? "★" : "☆"}</span>
             ))}
           </div>
-          <span className="text-black/50 font-medium">({reviews})</span>
+          <span className="text-gray-400 font-medium">({reviews})</span>
         </div>
 
         {colors && (
           <div className="flex items-center gap-2 mt-1">
-            {["#FB1314", "#DB4444"].map((hex, idx) => (
+            {["#7A0026", "#9E1B32"].map((hex, idx) => (
               <button
                 key={idx}
                 type="button"

@@ -1,5 +1,4 @@
 "use client";
-import { getCartTotalCount } from "@/lib/cart";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -10,6 +9,33 @@ const TYPING_PHRASES = [
   "Search mechanical keyboards...",
   "Search wireless speakers...",
 ];
+
+const CART_STORAGE_KEY = "exclusive_cart_items";
+const LEGACY_CART_KEY = "cart";
+
+function getCartTotalCountFromStorage() {
+  if (typeof window === "undefined") return 0;
+  try {
+    const raw =
+      window.localStorage.getItem(CART_STORAGE_KEY) ||
+      window.localStorage.getItem(LEGACY_CART_KEY);
+    if (!raw) return 0;
+
+    const parsed = JSON.parse(raw);
+    const items = Array.isArray(parsed)
+      ? parsed
+      : parsed && Array.isArray(parsed.items)
+      ? parsed.items
+      : [];
+
+    return items.reduce((sum, item) => {
+      const qty = Number(item?.quantity);
+      return sum + (Number.isFinite(qty) && qty > 0 ? qty : 1);
+    }, 0);
+  } catch {
+    return 0;
+  }
+}
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -23,17 +49,21 @@ export default function Navbar() {
 
   useEffect(() => {
     const syncCart = () => {
-      setCartCount(getCartTotalCount());
+      setCartCount(getCartTotalCountFromStorage());
     };
 
     syncCart();
     window.addEventListener("cartUpdated", syncCart);
+    window.addEventListener("cart-updated", syncCart);
     window.addEventListener("storage", syncCart);
+    window.addEventListener("focus", syncCart);
     return () => {
       window.removeEventListener("cartUpdated", syncCart);
+      window.removeEventListener("cart-updated", syncCart);
       window.removeEventListener("storage", syncCart);
+      window.removeEventListener("focus", syncCart);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const currentPhrase = TYPING_PHRASES[phraseIndex];
