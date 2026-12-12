@@ -1,149 +1,228 @@
 "use client";
-import { useEffect, useState } from "react";
+
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  getCartItems,
-  removeFromCartStorage,
-  updateCartItemQty,
-} from "@/lib/cart";
+import { useRouter } from "next/navigation";
+
+const CART_KEYS = ["exclusive_cart_items", "cart"];
+
+function readCartFromStorage() {
+  if (typeof window === "undefined") return [];
+  try {
+    for (const key of CART_KEYS) {
+      const raw = window.localStorage.getItem(key);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      const list = Array.isArray(parsed)
+        ? parsed
+        : parsed && Array.isArray(parsed.items)
+        ? parsed.items
+        : [];
+      if (list.length > 0) return list;
+    }
+    return [];
+  } catch {
+    return [];
+  }
+}
+
+function writeCartToStorage(items) {
+  if (typeof window === "undefined") return;
+  try {
+    const serialized = JSON.stringify(items);
+    window.localStorage.setItem("exclusive_cart_items", serialized);
+    window.localStorage.setItem("cart", serialized);
+    window.dispatchEvent(new Event("cartUpdated"));
+    window.dispatchEvent(new Event("cart-updated"));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export default function CartPage() {
+  const router = useRouter();
   const [items, setItems] = useState([]);
 
-  const loadItems = () => {
-    setItems(getCartItems());
-  };
-
   useEffect(() => {
-    loadItems();
-    window.addEventListener("cartUpdated", loadItems);
-    window.addEventListener("storage", loadItems);
+    setItems(readCartFromStorage());
+
+    const handleSync = () => setItems(readCartFromStorage());
+    window.addEventListener("cartUpdated", handleSync);
+    window.addEventListener("cart-updated", handleSync);
+    window.addEventListener("storage", handleSync);
     return () => {
-      window.removeEventListener("cartUpdated", loadItems);
-      window.removeEventListener("storage", loadItems);
+      window.removeEventListener("cartUpdated", handleSync);
+      window.removeEventListener("cart-updated", handleSync);
+      window.removeEventListener("storage", handleSync);
     };
   }, []);
 
-  const subtotal = items.reduce(
-    (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 1),
-    0
-  );
+  const updateQuantity = (index, delta) => {
+    setItems((prev) => {
+      const next = prev
+        .map((item, idx) => {
+          if (idx !== index) return item;
+          const currentQty = Number(item?.quantity) || 1;
+          const updatedQty = currentQty + delta;
+          if (updatedQty <= 0) return null;
+          return { ...item, quantity: updatedQty };
+        })
+        .filter(Boolean);
+      writeCartToStorage(next);
+      return next;
+    });
+  };
+
+  const handleRemove = (index) => {
+    setItems((prev) => {
+      const next = prev.filter((_, idx) => idx !== index);
+      writeCartToStorage(next);
+      return next;
+    });
+  };
+
+  const subtotal = useMemo(() => {
+    return items.reduce((sum, item) => {
+      const price = Number(item?.price) || 0;
+      const qty = Number(item?.quantity) || 1;
+      return sum + price * qty;
+    }, 0);
+  }, [items]);
 
   return (
-    <div className="wrap py-12">
-      <div className="flex items-center gap-2 text-sm text-black/65 mb-8">
-        <Link href="/" className="hover:text-black">
-          Home
-        </Link>
-        <span>/</span>
-        <span className="text-black font-medium">Cart</span>
-      </div>
-
-      {items.length === 0 ? (
-        <div className="border border-black/15 rounded-lg p-12 text-center bg-white">
-          <p className="text-lg font-medium mb-4">Your cart is currently empty.</p>
-          <Link href="/shop" className="btn-red inline-block">
-            Return To Shop
+    <section className="w-full bg-[#F3F3F4] py-12 md:py-16 min-h-[70vh]">
+      <div className="max-w-[1170px] mx-auto px-4 sm:px-6 lg:px-0">
+        {/* Breadcrumb */}
+        <div className="flex items-center gap-2 text-sm text-black/50 mb-10">
+          <Link href="/" className="hover:text-black transition">
+            Home
           </Link>
+          <span>/</span>
+          <span className="text-black font-medium">Cart</span>
         </div>
-      ) : (
-        <div className="space-y-8">
-          <div className="overflow-x-auto border border-black/15 rounded-lg bg-white">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-black/15 bg-[#F5F5F5]">
-                  <th className="py-4 px-6 font-medium">Product</th>
-                  <th className="py-4 px-6 font-medium">Price</th>
-                  <th className="py-4 px-6 font-medium">Quantity</th>
-                  <th className="py-4 px-6 font-medium">Subtotal</th>
-                  <th className="py-4 px-6 font-medium text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {items.map((item) => {
-                  const qty = Number(item.qty) || 1;
-                  const price = Number(item.price) || 0;
+
+        {/* Cart Items Table */}
+        <div className="bg-white rounded-[4px] border border-black/10 overflow-x-auto">
+          <table className="w-full min-w-[680px] text-left border-collapse">
+            <thead>
+              <tr className="border-b border-black/10 text-[15px] text-black font-normal">
+                <th className="py-5 px-6 font-normal">Product</th>
+                <th className="py-5 px-6 font-normal">Price</th>
+                <th className="py-5 px-6 font-normal">Quantity</th>
+                <th className="py-5 px-6 font-normal">Subtotal</th>
+                <th className="py-5 px-6 font-normal text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-black/10 text-[15px] text-black">
+              {items.length > 0 ? (
+                items.map((item, idx) => {
+                  const qty = Number(item?.quantity) || 1;
+                  const price = Number(item?.price) || 0;
+                  const lineSubtotal = price * qty;
+                  const title = item?.name || item?.title || "Product";
+                  const imgSrc = item?.img || item?.image || "/products/p1.png";
+
                   return (
-                    <tr key={item.id} className="border-b border-black/10 last:border-none">
-                      <td className="py-4 px-6">
+                    <tr key={`${item?.id || title}-${idx}`}>
+                      <td className="py-5 px-6">
                         <div className="flex items-center gap-4">
                           <img
-                            src={item.img || "/products/p1.png"}
-                            alt={item.name}
-                            className="w-14 h-14 object-contain bg-[#F5F5F5] rounded p-1.5 shrink-0"
+                            src={imgSrc}
+                            alt={title}
+                            className="w-12 h-12 object-contain shrink-0"
                           />
-                          <span className="font-medium text-black">{item.name}</span>
+                          <span className="font-normal text-black">{title}</span>
                         </div>
                       </td>
-                      <td className="py-4 px-6">${price}</td>
-                      <td className="py-4 px-6">
-                        <div className="inline-flex items-center border border-black/25 rounded">
+                      <td className="py-5 px-6">${price}</td>
+                      <td className="py-5 px-6">
+                        <div className="inline-flex items-center gap-4 px-3 py-1.5 rounded border border-black/25 text-sm">
                           <button
                             type="button"
-                            onClick={() => updateCartItemQty(item.id, qty - 1)}
-                            className="px-2.5 py-1 hover:bg-black/5"
+                            onClick={() => updateQuantity(idx, -1)}
+                            aria-label="Decrease quantity"
+                            className="text-black/70 hover:text-[#DB4444] transition cursor-pointer px-1"
                           >
                             -
                           </button>
-                          <span className="px-3 py-1 font-medium">{qty}</span>
+                          <span className="min-w-[16px] text-center font-medium">
+                            {qty}
+                          </span>
                           <button
                             type="button"
-                            onClick={() => updateCartItemQty(item.id, qty + 1)}
-                            className="px-2.5 py-1 hover:bg-black/5"
+                            onClick={() => updateQuantity(idx, 1)}
+                            aria-label="Increase quantity"
+                            className="text-black/70 hover:text-[#DB4444] transition cursor-pointer px-1"
                           >
                             +
                           </button>
                         </div>
                       </td>
-                      <td className="py-4 px-6 font-medium">${price * qty}</td>
-                      <td className="py-4 px-6 text-right">
+                      <td className="py-5 px-6 font-medium">${lineSubtotal}</td>
+                      <td className="py-5 px-6 text-right">
                         <button
                           type="button"
-                          onClick={() => removeFromCartStorage(item.id)}
-                          className="text-xs px-3 py-1.5 rounded border border-[#DB4444] text-[#DB4444] hover:bg-[#DB4444] hover:text-white transition"
+                          onClick={() => handleRemove(idx)}
+                          className="px-4 py-1.5 rounded border border-[#DB4444]/60 text-[#DB4444] hover:bg-[#DB4444] hover:text-white text-sm transition cursor-pointer"
                         >
                           Remove
                         </button>
                       </td>
                     </tr>
                   );
-                })}
-              </tbody>
-            </table>
-          </div>
+                })
+              ) : (
+                <tr>
+                  <td colSpan={5} className="py-12 text-center text-black/60">
+                    Your cart is currently empty.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <Link
-              href="/shop"
-              className="px-6 py-3 rounded border border-black/30 text-sm font-medium hover:border-black transition"
-            >
-              Return To Shop
-            </Link>
+        {/* Bottom Actions + Cart Total Box */}
+        <div className="mt-8 flex flex-col lg:flex-row items-start justify-between gap-10">
+          <Link
+            href="/shop"
+            className="inline-flex items-center justify-center px-10 py-3.5 rounded-[4px] border border-black/35 bg-white text-black text-[15px] hover:border-black transition"
+          >
+            Return To Shop
+          </Link>
 
-            <div className="w-full sm:w-[360px] border border-black/25 rounded-lg p-6 bg-white space-y-4">
-              <h2 className="text-lg font-semibold">Cart Total</h2>
-              <div className="flex justify-between text-sm pb-3 border-b border-black/15">
-                <span>Subtotal:</span>
-                <span>${subtotal}</span>
-              </div>
-              <div className="flex justify-between text-sm pb-3 border-b border-black/15">
-                <span>Shipping:</span>
-                <span>Free</span>
-              </div>
-              <div className="flex justify-between text-base font-semibold">
-                <span>Total:</span>
-                <span>${subtotal}</span>
-              </div>
-              <Link
-                href="/checkout"
-                className="btn-red w-full block text-center py-3 rounded text-sm"
+          <div className="w-full lg:w-[440px] bg-white rounded-[4px] border border-black/40 p-6 sm:p-7">
+            <h2 className="text-[20px] font-medium text-black mb-5">
+              Cart Total
+            </h2>
+
+            <div className="flex items-center justify-between py-3.5 border-b border-black/15 text-[15px] text-black">
+              <span>Subtotal:</span>
+              <span>${subtotal}</span>
+            </div>
+
+            <div className="flex items-center justify-between py-3.5 border-b border-black/15 text-[15px] text-black">
+              <span>Shipping:</span>
+              <span>Free</span>
+            </div>
+
+            <div className="flex items-center justify-between py-4 text-[15px] text-black font-normal">
+              <span>Total:</span>
+              <span>${subtotal}</span>
+            </div>
+
+            <div className="mt-3 flex justify-center">
+              <button
+                type="button"
+                onClick={() => router.push("/checkout")}
+                className="w-full sm:w-auto px-10 py-3.5 rounded-[4px] bg-[#DB4444] hover:bg-[#c93838] active:scale-[0.99] text-white text-[15px] font-medium transition cursor-pointer"
               >
                 Proceed to checkout
-              </Link>
+              </button>
             </div>
           </div>
         </div>
-      )}
-    </div>
+      </div>
+    </section>
   );
 }
