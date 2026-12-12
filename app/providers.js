@@ -1,6 +1,8 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { Provider } from "react-redux";
+import { store } from "@/store";
 
 const StoreContext = createContext(null);
 
@@ -11,10 +13,36 @@ export function StoreProvider({ children }) {
 
   useEffect(() => {
     try {
-      const savedCart = localStorage.getItem("exclusive_cart");
-      const savedWishlist = localStorage.getItem("exclusive_wishlist");
-      if (savedCart) setCart(JSON.parse(savedCart));
-      if (savedWishlist) setWishlist(JSON.parse(savedWishlist));
+      const savedCart =
+        localStorage.getItem("exclusive_cart_items") ||
+        localStorage.getItem("exclusive_cart") ||
+        localStorage.getItem("cart");
+      const savedWishlist =
+        localStorage.getItem("exclusive_wishlist_items") ||
+        localStorage.getItem("exclusive_wishlist") ||
+        localStorage.getItem("wishlist");
+
+      if (savedCart) {
+        const parsedCart = JSON.parse(savedCart);
+        setCart(
+          Array.isArray(parsedCart)
+            ? parsedCart
+            : Array.isArray(parsedCart?.items)
+            ? parsedCart.items
+            : []
+        );
+      }
+
+      if (savedWishlist) {
+        const parsedWishlist = JSON.parse(savedWishlist);
+        setWishlist(
+          Array.isArray(parsedWishlist)
+            ? parsedWishlist
+            : Array.isArray(parsedWishlist?.items)
+            ? parsedWishlist.items
+            : []
+        );
+      }
     } catch (error) {
       console.error("Failed to load store data from localStorage:", error);
     } finally {
@@ -25,7 +53,10 @@ export function StoreProvider({ children }) {
   useEffect(() => {
     if (!isHydrated) return;
     try {
-      localStorage.setItem("exclusive_cart", JSON.stringify(cart));
+      const serialized = JSON.stringify(cart);
+      localStorage.setItem("exclusive_cart_items", serialized);
+      localStorage.setItem("exclusive_cart", serialized);
+      localStorage.setItem("cart", serialized);
     } catch (error) {
       console.error("Failed to save cart:", error);
     }
@@ -34,7 +65,10 @@ export function StoreProvider({ children }) {
   useEffect(() => {
     if (!isHydrated) return;
     try {
-      localStorage.setItem("exclusive_wishlist", JSON.stringify(wishlist));
+      const serialized = JSON.stringify(wishlist);
+      localStorage.setItem("exclusive_wishlist_items", serialized);
+      localStorage.setItem("exclusive_wishlist", serialized);
+      localStorage.setItem("wishlist", serialized);
     } catch (error) {
       console.error("Failed to save wishlist:", error);
     }
@@ -42,12 +76,14 @@ export function StoreProvider({ children }) {
 
   const addToCart = (product, quantity = 1) => {
     setCart((prev) => {
-      const existingIndex = prev.findIndex((item) => item.id === product.id);
+      const existingIndex = prev.findIndex(
+        (item) => String(item.id) === String(product.id)
+      );
       if (existingIndex > -1) {
         const updated = [...prev];
         updated[existingIndex] = {
           ...updated[existingIndex],
-          quantity: (updated[existingIndex].quantity || 1) + quantity,
+          quantity: (Number(updated[existingIndex].quantity) || 1) + quantity,
         };
         return updated;
       }
@@ -58,19 +94,24 @@ export function StoreProvider({ children }) {
   const toggleWishlist = (product) => {
     if (!product || product.id === undefined) return;
     setWishlist((prev) => {
-      const exists = prev.some((item) => item.id === product.id);
+      const exists = prev.some(
+        (item) => String(item.id) === String(product.id)
+      );
       if (exists) {
-        return prev.filter((item) => item.id !== product.id);
+        return prev.filter((item) => String(item.id) !== String(product.id));
       }
       return [...prev, product];
     });
   };
 
   const isInWishlist = (productId) => {
-    return wishlist.some((item) => item.id === productId);
+    return wishlist.some((item) => String(item.id) === String(productId));
   };
 
-  const cartCount = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+  const cartCount = cart.reduce(
+    (sum, item) => sum + (Number(item?.quantity) || 1),
+    0
+  );
   const wishlistCount = wishlist.length;
 
   return (
@@ -91,7 +132,11 @@ export function StoreProvider({ children }) {
 }
 
 export default function Providers({ children }) {
-  return <StoreProvider>{children}</StoreProvider>;
+  return (
+    <Provider store={store}>
+      <StoreProvider>{children}</StoreProvider>
+    </Provider>
+  );
 }
 
 export function useStore() {
