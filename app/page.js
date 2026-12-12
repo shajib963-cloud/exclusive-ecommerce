@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { products, categories } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import SectionTitle from "@/components/SectionTitle";
@@ -21,6 +21,73 @@ function useCountdown(seconds) {
   };
 }
 const pad = (n) => String(n).padStart(2, "0");
+
+const CATEGORY_SUB_OPTIONS = {
+  "Woman's Fashion": [
+    "Dresses & Tops",
+    "Women's Bags",
+    "Sunglasses",
+    "Footwear",
+  ],
+  "Men's Fashion": [
+    "Shirts & T-Shirts",
+    "Trousers & Jeans",
+    "Jackets & Hoodies",
+    "Accessories",
+  ],
+  Electronics: [
+    "Phone",
+    "Computer",
+    "SmartWatch",
+    "Camera",
+    "Headphones",
+    "Gaming",
+  ],
+  "Home & Lifestyle": [
+    "Home Decor",
+    "Furniture & Lighting",
+    "Kitchen & Dining",
+    "Living Essentials",
+  ],
+  Medicine: [
+    "First Aid & Care",
+    "Vitamins & Supplements",
+    "Wellness Essentials",
+    "Daily Relief",
+  ],
+  "Sports & Outdoor": [
+    "Fitness Gear",
+    "Outdoor & Camping",
+    "Sportswear",
+    "Training Accessories",
+  ],
+  "Baby's & Toys": [
+    "Action & Play Toys",
+    "Learning & Puzzles",
+    "Baby Care",
+    "Kids Essentials",
+  ],
+  "Groceries & Pets": [
+    "Pantry & Snacks",
+    "Beverages",
+    "Pet Food & Treats",
+    "Pet Accessories",
+  ],
+  "Health & Beauty": [
+    "Skincare",
+    "Perfumes & Fragrances",
+    "Hair & Body Care",
+    "Beauty Tools",
+  ],
+};
+
+function normalizeCategoryKey(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 const musicBannerSpeakerProduct = {
   id: "music-banner-boombox-speaker",
@@ -175,6 +242,7 @@ export default function Home() {
   const [slideIdx, setSlideIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [isHolding, setIsHolding] = useState(false);
+  const [hoveredCat, setHoveredCat] = useState(null);
   const [flashStart, setFlashStart] = useState(0);
   const [catStart, setCatStart] = useState(0);
   const [exploreTopStart, setExploreTopStart] = useState(0);
@@ -184,6 +252,48 @@ export default function Home() {
   const pointerStartX = useRef(null);
   const hasSwipedInGesture = useRef(false);
   const draggedDistance = useRef(0);
+
+  const categorySubMap = useMemo(() => {
+    const map = {};
+    const list = Array.isArray(products) ? products : [];
+
+    (Array.isArray(categories) ? categories : []).forEach((catName) => {
+      const normCat = normalizeCategoryKey(catName);
+      const tokens = normCat
+        .split(" ")
+        .filter((t) => t.length > 2 && !["and", "the", "for"].includes(t));
+
+      const matched = list.filter((item) => {
+        const itemCat = normalizeCategoryKey(item?.category);
+        const itemSub = normalizeCategoryKey(item?.subCategory);
+        const itemComp = normalizeCategoryKey(item?.component);
+        const combined = `${itemCat} ${itemSub} ${itemComp}`;
+        if (itemCat.includes(normCat) || normCat.includes(itemCat)) return true;
+        return tokens.some((token) => combined.includes(token));
+      });
+
+      const fromData = [];
+      matched.forEach((item) => {
+        if (item?.subCategory && String(item.subCategory).trim()) {
+          fromData.push(String(item.subCategory).trim());
+        }
+        if (item?.component && String(item.component).trim()) {
+          fromData.push(String(item.component).trim());
+        }
+      });
+
+      const fallback = CATEGORY_SUB_OPTIONS[catName] || [
+        "Featured Items",
+        "New Arrivals",
+        "Best Sellers",
+        "Special Offers",
+      ];
+
+      map[catName] = Array.from(new Set([...fromData, ...fallback]));
+    });
+
+    return map;
+  }, []);
 
   const goNext = () => {
     setSlideIdx((prev) => (prev + 1) % heroSlides.length);
@@ -314,30 +424,85 @@ export default function Home() {
   };
 
   const currentSlide = heroSlides[slideIdx];
+  const activeSubOptions = hoveredCat ? categorySubMap[hoveredCat] || [] : [];
 
   return (
     <div className="bg-[#F3F3F4]">
       {/* Hero */}
       <section className="wrap grid lg:grid-cols-[230px_1fr] gap-8">
-        <ul className="hidden lg:flex flex-col gap-2 pt-9 pr-4 border-r border-black/15 text-[15px]">
-          {categories.map((x, i) => (
-            <li key={x}>
-              <Link
-                href={`/shop?cat=${encodeURIComponent(x)}`}
-                className="group flex justify-between items-center py-1.5 px-2.5 -mx-2.5 rounded-md text-black/85 hover:text-[#7A0026] hover:bg-[#7A0026]/8 transition-all duration-200"
-              >
-                <span className="transition-transform duration-200 group-hover:translate-x-1">
-                  {x}
-                </span>
-                {i < 2 && (
-                  <span className="text-black/60 group-hover:text-[#7A0026] group-hover:translate-x-1 transition-all duration-200">
-                    <Chevron />
-                  </span>
-                )}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div
+          className="relative hidden lg:block pt-9 pr-4 border-r border-black/15"
+          onMouseLeave={() => setHoveredCat(null)}
+        >
+          <ul className="flex flex-col gap-2 text-[15px]">
+            {categories.map((x) => {
+              const isOpen = hoveredCat === x;
+              return (
+                <li
+                  key={x}
+                  onMouseEnter={() => setHoveredCat(x)}
+                  className="relative"
+                >
+                  <Link
+                    href={`/shop?cat=${encodeURIComponent(x)}`}
+                    className={`group flex justify-between items-center py-1.5 px-2.5 -mx-2.5 rounded-md transition-all duration-200 ${
+                      isOpen
+                        ? "text-[#7A0026] bg-[#7A0026]/8 font-medium"
+                        : "text-black/85 hover:text-[#7A0026] hover:bg-[#7A0026]/8"
+                    }`}
+                  >
+                    <span className="transition-transform duration-200 group-hover:translate-x-1">
+                      {x}
+                    </span>
+                    <span
+                      className={`transition-all duration-200 ${
+                        isOpen
+                          ? "text-[#7A0026] translate-x-1"
+                          : "text-black/60 group-hover:text-[#7A0026] group-hover:translate-x-1"
+                      }`}
+                    >
+                      <Chevron />
+                    </span>
+                  </Link>
+
+                  {isOpen && (
+                    <div
+                      onMouseEnter={() => setHoveredCat(x)}
+                      className="absolute top-0 left-full ml-1 w-[235px] bg-white border border-black/15 rounded-md shadow-xl p-3 z-50"
+                    >
+                      <div className="flex items-center justify-between pb-2 mb-2 border-b border-black/10">
+                        <span className="text-xs font-semibold text-[#7A0026]">
+                          {x}
+                        </span>
+                        <Link
+                          href={`/shop?cat=${encodeURIComponent(x)}`}
+                          onClick={() => setHoveredCat(null)}
+                          className="text-[11px] text-black/60 hover:text-[#7A0026]"
+                        >
+                          All →
+                        </Link>
+                      </div>
+                      <ul className="flex flex-col gap-1">
+                        {activeSubOptions.map((sub) => (
+                          <li key={sub}>
+                            <Link
+                              href={`/shop?cat=${encodeURIComponent(x)}&sub=${encodeURIComponent(sub)}`}
+                              onClick={() => setHoveredCat(null)}
+                              className="flex items-center justify-between px-2.5 py-1.5 rounded text-[13px] text-black/85 hover:bg-[#F5F5F5] hover:text-[#7A0026] transition"
+                            >
+                              <span>{sub}</span>
+                              <span className="text-xs text-black/40">›</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
 
         <div
           ref={heroBoxRef}

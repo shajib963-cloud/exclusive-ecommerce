@@ -38,23 +38,39 @@ body {
   }
 }
 
-.btn-red {
-  background-color: var(--brand-accent);
-  color: #ffffff;
-  padding: 12px 28px;
-  border-radius: 4px;
-  font-weight: 500;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
+@keyframes exclusiveVanishAnim {
+  0%,
+  55% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+    filter: blur(0px);
+  }
+  70% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+    filter: blur(3px);
+  }
+  76% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+    filter: blur(0px);
+  }
 }
 
-.btn-red:hover {
-  background-color: var(--brand-accent-hover);
+.exclusive-vanish-logo {
+  display: inline-block;
+  animation: exclusiveVanishAnim 3.2s ease-in-out infinite;
+  will-change: opacity, transform, filter;
 }
 
-.text-brand {
-  color: var(--brand-accent);
-}
-
-.bg-brand {
-  background-color: var(--brand-accent);
+.exclusive-vanish-logo:hover {
+  animation-play-state: paused;
+  opacity: 1;
+  transform: translateY(0px) scale(1);
+  filter: blur(0px);
 }

@@ -64,10 +64,12 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const searchContainerRef = useRef(null);
+  const userMenuRef = useRef(null);
 
   const [query, setQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("products"); // "products" | "categories"
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("products");
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -99,6 +101,7 @@ export default function Navbar() {
 
   useEffect(() => {
     setIsSearchOpen(false);
+    setIsUserMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -109,11 +112,19 @@ export default function Navbar() {
       ) {
         setIsSearchOpen(false);
       }
+
+      if (
+        userMenuRef.current &&
+        !userMenuRef.current.contains(event.target)
+      ) {
+        setIsUserMenuOpen(false);
+      }
     };
 
     const handleEscape = (event) => {
       if (event.key === "Escape") {
         setIsSearchOpen(false);
+        setIsUserMenuOpen(false);
       }
     };
 
@@ -228,6 +239,19 @@ export default function Navbar() {
     }
   };
 
+  const handleLogout = () => {
+    try {
+      window.localStorage.removeItem("exclusive_user");
+      window.localStorage.removeItem("user");
+      window.localStorage.removeItem("token");
+      window.dispatchEvent(new Event("authUpdated"));
+    } catch {
+      // ignore storage errors
+    }
+    setIsUserMenuOpen(false);
+    router.push("/login");
+  };
+
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "Contact", href: "/contact" },
@@ -235,55 +259,94 @@ export default function Navbar() {
     { label: "Sign Up", href: "/signup" },
   ];
 
+  const userMenuItems = [
+    {
+      label: "Manage My Account",
+      href: "/account",
+      icon: (
+        <svg
+          viewBox="0 0 24 24"
+          className="w-5 h-5 shrink-0"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+        >
+          <circle cx="12" cy="8" r="3.5" />
+          <path d="M5 19.5c0-3.2 3.1-5.5 7-5.5s7 2.3 7 5.5" strokeLinecap="round" />
+        </svg>
+      ),
+    },
+    {
+      label: "My Order",
+      href: "/account?tab=orders",
+      icon: (
+        <svg
+          viewBox="0 0 24 24"
+          className="w-5 h-5 shrink-0"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+        >
+          <path d="M6 7h12l1 12H5L6 7Z" strokeLinejoin="round" />
+          <path d="M9 7V5.5a3 3 0 0 1 6 0V7" strokeLinecap="round" />
+        </svg>
+      ),
+    },
+    {
+      label: "My Cancellations",
+      href: "/account?tab=cancellations",
+      icon: (
+        <svg
+          viewBox="0 0 24 24"
+          className="w-5 h-5 shrink-0"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+        >
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="m9.5 9.5 5 5M14.5 9.5l-5 5" strokeLinecap="round" />
+        </svg>
+      ),
+    },
+    {
+      label: "My Reviews",
+      href: "/account?tab=reviews",
+      icon: (
+        <svg
+          viewBox="0 0 24 24"
+          className="w-5 h-5 shrink-0"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+        >
+          <path
+            d="m12 4.5 2.35 4.76 5.25.76-3.8 3.7.9 5.23L12 16.7l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L12 4.5Z"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
+    },
+  ];
+
   return (
     <header className="w-full bg-white border-b border-black/15 sticky top-0 z-40">
-      <style jsx>{`
-        @keyframes exclusiveVanishCome {
-          0%,
-          55% {
-            opacity: 1;
-            transform: translateY(0px);
-            filter: blur(0px);
-          }
-          72% {
-            opacity: 0.12;
-            transform: translateY(-4px);
-            filter: blur(2px);
-          }
-          76% {
-            opacity: 0.12;
-            transform: translateY(4px);
-            filter: blur(2px);
-          }
-          100% {
-            opacity: 1;
-            transform: translateY(0px);
-            filter: blur(0px);
-          }
-        }
-
-        .exclusive-vanish-anim {
-          display: inline-block;
-          animation: exclusiveVanishCome 3.8s ease-in-out infinite;
-        }
-      `}</style>
-
-      <div className="wrap h-20 flex items-center justify-between gap-6">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="text-2xl font-bold tracking-tight text-black exclusive-vanish-anim shrink-0"
+          style={{ animation: "exclusiveVanishAnim 3.2s ease-in-out infinite" }}
+          className="text-2xl font-bold tracking-tight text-black exclusive-vanish-logo shrink-0"
         >
           Exclusive
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8 text-[15px]">
+        <nav className="hidden md:flex flex-1 items-center justify-center gap-9 lg:gap-12 text-[15px] px-4">
           {navLinks.map((item) => {
             const isActive = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`transition hover:text-[#DB4444] ${
+                className={`transition hover:text-[#DB4444] whitespace-nowrap ${
                   isActive
                     ? "underline underline-offset-8 decoration-2 text-black font-medium"
                     : "text-black"
@@ -295,11 +358,11 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4 lg:gap-5 shrink-0">
           <div ref={searchContainerRef} className="relative hidden sm:block">
             <form
               onSubmit={handleSearchSubmit}
-              className={`flex items-center rounded px-4 py-2 w-[260px] lg:w-[340px] transition ${
+              className={`flex items-center rounded px-3.5 py-2 w-[230px] lg:w-[260px] transition ${
                 isSearchOpen
                   ? "bg-white border border-black/25 shadow-sm"
                   : "bg-[#F5F5F5] border border-transparent focus-within:border-black/20"
@@ -308,7 +371,10 @@ export default function Navbar() {
               <input
                 type="text"
                 value={query}
-                onFocus={() => setIsSearchOpen(true)}
+                onFocus={() => {
+                  setIsSearchOpen(true);
+                  setIsUserMenuOpen(false);
+                }}
                 onChange={(e) => {
                   setQuery(e.target.value);
                   setIsSearchOpen(true);
@@ -423,7 +489,7 @@ export default function Navbar() {
                       })
                     ) : (
                       <div className="py-8 px-4 text-center text-xs text-gray-500">
-                        No products found for &liquor;{query}&roque;.
+                        No products found for &liquor;{query}&rdquo;.
                       </div>
                     )
                   ) : matchedCategories.length > 0 ? (
@@ -442,7 +508,7 @@ export default function Navbar() {
                     ))
                   ) : (
                     <div className="py-8 px-4 text-center text-xs text-gray-500">
-                      No categories found for &liquor;{query}&roque;.
+                      No categories found for &ldquo;{query}&rdquo;.
                     </div>
                   )}
                 </div>
@@ -509,22 +575,85 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <Link
-            href="/account"
-            aria-label="Account"
-            className="text-black hover:text-[#DB4444] transition"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
+          <div ref={userMenuRef} className="relative">
+            <button
+              type="button"
+              aria-label="Account menu"
+              aria-expanded={isUserMenuOpen}
+              onClick={() => {
+                setIsUserMenuOpen((prev) => !prev);
+                setIsSearchOpen(false);
+              }}
+              className={`w-8 h-8 rounded-full flex items-center justify-center transition cursor-pointer ${
+                isUserMenuOpen
+                  ? "bg-[#DB4444] text-white"
+                  : "text-black hover:bg-[#DB4444] hover:text-white"
+              }`}
             >
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6" strokeLinecap="round" />
-            </svg>
-          </Link>
+              <svg
+                viewBox="0 0 24 24"
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6" strokeLinecap="round" />
+              </svg>
+            </button>
+
+            {isUserMenuOpen && (
+              <div
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(64, 58, 68, 0.92) 0%, rgba(44, 34, 42, 0.95) 55%, rgba(28, 22, 26, 0.97) 100%)",
+                  backdropFilter: "blur(18px)",
+                  WebkitBackdropFilter: "blur(18px)",
+                }}
+                className="absolute right-0 mt-2.5 w-[236px] rounded-md text-white shadow-2xl border border-white/10 py-3.5 px-4 z-50"
+              >
+                <div className="flex flex-col gap-3">
+                  {userMenuItems.map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setIsUserMenuOpen(false)}
+                      className="flex items-center gap-3.5 py-1 text-[14px] text-white/95 hover:text-[#ff7b7b] transition"
+                    >
+                      {item.icon}
+                      <span className="leading-snug">{item.label}</span>
+                    </Link>
+                  ))}
+
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex items-center gap-3.5 py-1 text-[14px] text-white/95 hover:text-[#ff7b7b] transition text-left cursor-pointer"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="w-5 h-5 shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                    >
+                      <path
+                        d="M15 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="m11 16 4-4-4-4M15 12H3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span className="leading-snug">Logout</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </header>
