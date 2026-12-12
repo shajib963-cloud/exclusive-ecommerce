@@ -1,25 +1,118 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { addToCartStorage } from "@/lib/cart";
+
+const WISHLIST_STORAGE_KEY = "exclusive_wishlist_items";
+const SECONDARY_WISHLIST_KEY = "exclusive_wishlist";
+const LEGACY_WISHLIST_KEY = "wishlist";
+
+function readWishlistFromStorage() {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw =
+      window.localStorage.getItem(WISHLIST_STORAGE_KEY) ||
+      window.localStorage.getItem(SECONDARY_WISHLIST_KEY) ||
+      window.localStorage.getItem(LEGACY_WISHLIST_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed;
+    if (parsed && Array.isArray(parsed.items)) return parsed.items;
+    return [];
+  } catch {
+    return [];
+  }
+}
+
+function writeWishlistToStorage(items) {
+  if (typeof window === "undefined") return;
+  try {
+    const serialized = JSON.stringify(items);
+    window.localStorage.setItem(WISHLIST_STORAGE_KEY, serialized);
+    window.localStorage.setItem(SECONDARY_WISHLIST_KEY, serialized);
+    window.localStorage.setItem(LEGACY_WISHLIST_KEY, serialized);
+    queueMicrotask(() => {
+      window.dispatchEvent(new Event("wishlist-updated"));
+      window.dispatchEvent(new Event("wishlistUpdated"));
+    });
+  } catch (error) {
+    console.error("Failed to update wishlist in localStorage:", error);
+  }
+}
 
 export default function ProductCard({ p, colors = false }) {
   const [liked, setLiked] = useState(false);
   const [selectedColor, setSelectedColor] = useState(0);
   const [added, setAdded] = useState(false);
 
+  const productId = p?.id;
+  const imgSrc = p?.img || "/products/p1.png";
+
+  useEffect(() => {
+    if (productId === undefined) return;
+
+    const syncLikedState = () => {
+      const currentList = readWishlistFromStorage();
+      setLiked(
+        currentList.some((item) => String(item?.id) === String(productId))
+      );
+    };
+
+    syncLikedState();
+    window.addEventListener("wishlist-updated", syncLikedState);
+    window.addEventListener("wishlistUpdated", syncLikedState);
+    window.addEventListener("storage", syncLikedState);
+    return () => {
+      window.removeEventListener("wishlist-updated", syncLikedState);
+      window.removeEventListener("wishlistUpdated", syncLikedState);
+      window.removeEventListener("storage", syncLikedState);
+    };
+  }, [productId]);
+
   if (!p) return null;
 
   const productHref = `/product/${p.id}`;
-  const imgSrc = p.img || "/products/p1.png";
   const rating = Number(p.rating) || 5;
   const reviews = p.reviews ?? 65;
 
   const discountLabel =
     p.badge ||
     (p.oldPrice && Number(p.oldPrice) > Number(p.price)
-      ? `-${Math.round(((Number(p.oldPrice) - Number(p.price)) / Number(p.oldPrice)) * 100)}%`
+      ? `-${Math.round(
+          ((Number(p.oldPrice) - Number(p.price)) / Number(p.oldPrice)) * 100
+        )}%`
       : null);
+
+  const handleToggleWishlist = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const currentList = readWishlistFromStorage();
+    const exists = currentList.some(
+      (item) => String(item?.id) === String(p.id)
+    );
+
+    const oldVal = p.old ?? p.oldPrice ?? null;
+
+    const updatedList = exists
+      ? currentList.filter((item) => String(item?.id) !== String(p.id))
+      : [
+          ...currentList,
+          {
+            id: p.id,
+            name: p.name,
+            price: p.price,
+            old: oldVal,
+            oldPrice: oldVal,
+            img: imgSrc,
+            rating,
+            reviews,
+          },
+        ];
+
+    writeWishlistToStorage(updatedList);
+    setLiked(!exists);
+  };
 
   const handleAddToCart = (e) => {
     e.preventDefault();
@@ -60,12 +153,8 @@ export default function ProductCard({ p, colors = false }) {
         <div className="absolute top-3 right-3 flex flex-col gap-2 z-10">
           <button
             type="button"
-            aria-label="Add to wishlist"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              setLiked((prev) => !prev);
-            }}
+            aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
+            onClick={handleToggleWishlist}
             className={`w-8 h-8 rounded-full bg-white flex items-center justify-center border border-gray-200 transition ${
               liked
                 ? "text-[#7A0026] border-[#7A0026]"

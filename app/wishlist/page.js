@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 
 const WISHLIST_STORAGE_KEY = "exclusive_wishlist_items";
+const SECONDARY_WISHLIST_KEY = "exclusive_wishlist";
 const LEGACY_WISHLIST_KEY = "wishlist";
 const CART_STORAGE_KEY = "exclusive_cart_items";
 const LEGACY_CART_KEY = "cart";
@@ -13,6 +14,7 @@ function readWishlistFromStorage() {
   try {
     const raw =
       window.localStorage.getItem(WISHLIST_STORAGE_KEY) ||
+      window.localStorage.getItem(SECONDARY_WISHLIST_KEY) ||
       window.localStorage.getItem(LEGACY_WISHLIST_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
@@ -28,11 +30,11 @@ function writeWishlistToStorage(items) {
   try {
     const serialized = JSON.stringify(items);
     window.localStorage.setItem(WISHLIST_STORAGE_KEY, serialized);
+    window.localStorage.setItem(SECONDARY_WISHLIST_KEY, serialized);
     window.localStorage.setItem(LEGACY_WISHLIST_KEY, serialized);
     queueMicrotask(() => {
       window.dispatchEvent(new Event("wishlist-updated"));
       window.dispatchEvent(new Event("wishlistUpdated"));
-      window.dispatchEvent(new Event("storage"));
     });
   } catch {
     // ignore storage errors
@@ -63,7 +65,6 @@ function writeCartToStorage(items) {
     queueMicrotask(() => {
       window.dispatchEvent(new Event("cart-updated"));
       window.dispatchEvent(new Event("cartUpdated"));
-      window.dispatchEvent(new Event("storage"));
     });
   } catch {
     // ignore storage errors
@@ -172,9 +173,14 @@ export default function WishlistPage() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {wishlistItems.map((item) => {
+            const oldPriceVal = item.old ?? item.oldPrice;
             const discount =
-              item.old && item.old > item.price
-                ? Math.round(((item.old - item.price) / item.old) * 100)
+              oldPriceVal && Number(oldPriceVal) > Number(item.price)
+                ? Math.round(
+                    ((Number(oldPriceVal) - Number(item.price)) /
+                      Number(oldPriceVal)) *
+                      100
+                  )
                 : null;
             const imgSrc = item.img || item.image || "";
 
@@ -235,9 +241,9 @@ export default function WishlistPage() {
                     <span className="font-semibold text-[#DB4444]">
                       ${item.price}
                     </span>
-                    {item.old && (
+                    {oldPriceVal && (
                       <span className="text-gray-400 line-through">
-                        ${item.old}
+                        ${oldPriceVal}
                       </span>
                     )}
                   </div>

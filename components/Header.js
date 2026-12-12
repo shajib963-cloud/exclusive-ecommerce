@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { products as allProducts, categories as allCategories } from "@/data/products";
 
 const TYPING_PHRASES = [
   "What are you looking for?",
@@ -12,6 +13,10 @@ const TYPING_PHRASES = [
 
 const CART_STORAGE_KEY = "exclusive_cart_items";
 const LEGACY_CART_KEY = "cart";
+
+const WISHLIST_STORAGE_KEY = "exclusive_wishlist_items";
+const SECONDARY_WISHLIST_KEY = "exclusive_wishlist";
+const LEGACY_WISHLIST_KEY = "wishlist";
 
 function getCartTotalCountFromStorage() {
   if (typeof window === "undefined") return 0;
@@ -37,33 +42,88 @@ function getCartTotalCountFromStorage() {
   }
 }
 
+function getWishlistCountFromStorage() {
+  if (typeof window === "undefined") return 0;
+  try {
+    const raw =
+      window.localStorage.getItem(WISHLIST_STORAGE_KEY) ||
+      window.localStorage.getItem(SECONDARY_WISHLIST_KEY) ||
+      window.localStorage.getItem(LEGACY_WISHLIST_KEY);
+    if (!raw) return 0;
+
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed.length;
+    if (parsed && Array.isArray(parsed.items)) return parsed.items.length;
+    return 0;
+  } catch {
+    return 0;
+  }
+}
+
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const searchContainerRef = useRef(null);
 
   const [query, setQuery] = useState("");
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("products"); // "products" | "categories"
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [cartCount, setCartCount] = useState(0);
+  const [wishlistCount, setWishlistCount] = useState(0);
 
   useEffect(() => {
-    const syncCart = () => {
+    const syncStoreCounts = () => {
       setCartCount(getCartTotalCountFromStorage());
+      setWishlistCount(getWishlistCountFromStorage());
     };
 
-    syncCart();
-    window.addEventListener("cartUpdated", syncCart);
-    window.addEventListener("cart-updated", syncCart);
-    window.addEventListener("storage", syncCart);
-    window.addEventListener("focus", syncCart);
+    syncStoreCounts();
+    window.addEventListener("cartUpdated", syncStoreCounts);
+    window.addEventListener("cart-updated", syncStoreCounts);
+    window.addEventListener("wishlistUpdated", syncStoreCounts);
+    window.addEventListener("wishlist-updated", syncStoreCounts);
+    window.addEventListener("storage", syncStoreCounts);
+    window.addEventListener("focus", syncStoreCounts);
     return () => {
-      window.removeEventListener("cartUpdated", syncCart);
-      window.removeEventListener("cart-updated", syncCart);
-      window.removeEventListener("storage", syncCart);
-      window.removeEventListener("focus", syncCart);
+      window.removeEventListener("cartUpdated", syncStoreCounts);
+      window.removeEventListener("cart-updated", syncStoreCounts);
+      window.removeEventListener("wishlistUpdated", syncStoreCounts);
+      window.removeEventListener("wishlist-updated", syncStoreCounts);
+      window.removeEventListener("storage", syncStoreCounts);
+      window.removeEventListener("focus", syncStoreCounts);
     };
   }, [pathname]);
+
+  useEffect(() => {
+    setIsSearchOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (
+        searchContainerRef.current &&
+        !searchContainerRef.current.contains(event.target)
+      ) {
+        setIsSearchOpen(false);
+      }
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsSearchOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   useEffect(() => {
     const currentPhrase = TYPING_PHRASES[phraseIndex];
@@ -91,12 +151,76 @@ export default function Navbar() {
     return () => clearTimeout(timer);
   }, [charIndex, isDeleting, phraseIndex]);
 
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const matchedProducts = useMemo(() => {
+    const list = Array.isArray(allProducts) ? allProducts : [];
+    if (!normalizedQuery) return list.slice(0, 8);
+
+    const terms = normalizedQuery.split(/\s+/).filter(Boolean);
+    return list.filter((item) => {
+      const searchableText = [
+        item?.name,
+        item?.brand,
+        item?.category,
+        item?.subCategory,
+        item?.component,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+      return terms.every((term) => searchableText.includes(term));
+    });
+  }, [normalizedQuery]);
+
+  const matchedCategories = useMemo(() => {
+    const baseList = Array.isArray(allCategories) ? allCategories : [];
+    const extraSubs = [];
+
+    (Array.isArray(allProducts) ? allProducts : []).forEach((item) => {
+      if (item?.subCategory) extraSubs.push(item.subCategory);
+      if (item?.component) extraSubs.push(item.component);
+    });
+
+    const uniqueCategories = Array.from(new Set([...baseList, ...extraSubs]));
+
+    if (!normalizedQuery) return uniqueCategories;
+
+    const terms = normalizedQuery.split(/\s+/).filter(Boolean);
+    return uniqueCategories.filter((cat) => {
+      const lower = String(cat).toLowerCase();
+      return terms.every((term) => lower.includes(term));
+    });
+  }, [normalizedQuery]);
+
   const animatedPlaceholder =
     TYPING_PHRASES[phraseIndex].slice(0, charIndex) + "|";
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     const trimmed = query.trim();
+    setIsSearchOpen(false);
+    if (trimmed) {
+      router.push(`/shop?q=${encodeURIComponent(trimmed)}`);
+    } else {
+      router.push("/shop");
+    }
+  };
+
+  const handleProductSelect = (productId) => {
+    setIsSearchOpen(false);
+    router.push(`/product/${productId}`);
+  };
+
+  const handleCategorySelect = (categoryName) => {
+    setIsSearchOpen(false);
+    router.push(`/shop?category=${encodeURIComponent(categoryName)}`);
+  };
+
+  const handleSeeAllResults = () => {
+    const trimmed = query.trim();
+    setIsSearchOpen(false);
     if (trimmed) {
       router.push(`/shop?q=${encodeURIComponent(trimmed)}`);
     } else {
@@ -172,40 +296,174 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-5">
-          <form
-            onSubmit={handleSearchSubmit}
-            className="hidden sm:flex items-center bg-[#F5F5F5] rounded px-4 py-2 w-[240px] lg:w-[270px] border border-transparent focus-within:border-black/20 transition"
-          >
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={animatedPlaceholder}
-              aria-label="Search products"
-              className="bg-transparent text-xs text-black placeholder:text-black/55 w-full outline-none"
-            />
-            <button
-              type="submit"
-              aria-label="Search"
-              className="text-black/80 hover:text-[#DB4444] transition ml-2"
+          <div ref={searchContainerRef} className="relative hidden sm:block">
+            <form
+              onSubmit={handleSearchSubmit}
+              className={`flex items-center rounded px-4 py-2 w-[260px] lg:w-[340px] transition ${
+                isSearchOpen
+                  ? "bg-white border border-black/25 shadow-sm"
+                  : "bg-[#F5F5F5] border border-transparent focus-within:border-black/20"
+              }`}
             >
-              <svg
-                viewBox="0 0 24 24"
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
+              <input
+                type="text"
+                value={query}
+                onFocus={() => setIsSearchOpen(true)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setIsSearchOpen(true);
+                }}
+                placeholder={animatedPlaceholder}
+                aria-label="Search products"
+                className="bg-transparent text-xs text-black placeholder:text-black/55 w-full outline-none"
+              />
+              {query && (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => {
+                    setQuery("");
+                    setIsSearchOpen(true);
+                  }}
+                  className="text-black/45 hover:text-black text-xs px-1.5 transition"
+                >
+                  ✕
+                </button>
+              )}
+              <button
+                type="submit"
+                aria-label="Search"
+                className="text-black/80 hover:text-[#DB4444] transition ml-1"
               >
-                <circle cx="11" cy="11" r="7" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" strokeLinecap="round" />
-              </svg>
-            </button>
-          </form>
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <line
+                    x1="21"
+                    y1="21"
+                    x2="16.65"
+                    y2="16.65"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </button>
+            </form>
+
+            {isSearchOpen && (
+              <div className="absolute left-0 right-0 mt-1.5 bg-white border border-gray-200 rounded-md shadow-xl z-50 overflow-hidden">
+                <div className="flex items-center gap-2 px-3.5 pt-3 pb-2.5 border-b border-gray-100 bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("products")}
+                    className={`px-3.5 py-1.5 rounded text-xs font-medium transition ${
+                      activeTab === "products"
+                        ? "bg-[#DB4444] text-white"
+                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    }`}
+                  >
+                    Products ({matchedProducts.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("categories")}
+                    className={`px-3.5 py-1.5 rounded text-xs font-medium transition ${
+                      activeTab === "categories"
+                        ? "bg-[#DB4444] text-white"
+                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    }`}
+                  >
+                    Categories ({matchedCategories.length})
+                  </button>
+                </div>
+
+                <div className="max-h-[360px] overflow-y-auto divide-y divide-gray-100">
+                  {activeTab === "products" ? (
+                    matchedProducts.length > 0 ? (
+                      matchedProducts.slice(0, 12).map((item) => {
+                        const oldPriceVal = item.old ?? item.oldPrice;
+                        const imgSrc = item.img || "/products/p1.png";
+
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => handleProductSelect(item.id)}
+                            className="w-full px-3.5 py-2.5 flex items-center gap-3 text-left hover:bg-gray-50 transition"
+                          >
+                            <div className="w-12 h-12 rounded bg-[#F5F5F5] flex items-center justify-center shrink-0 overflow-hidden p-1">
+                              <img
+                                src={imgSrc}
+                                alt={item.name}
+                                className="max-h-full max-w-full object-contain"
+                              />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs sm:text-[13px] font-medium text-gray-900 line-clamp-1">
+                                {item.name}
+                              </p>
+                              <div className="flex items-center gap-2 mt-0.5 text-xs">
+                                <span className="font-semibold text-[#DB4444]">
+                                  ${item.price}
+                                </span>
+                                {oldPriceVal &&
+                                  Number(oldPriceVal) > Number(item.price) && (
+                                    <span className="line-through text-gray-400">
+                                      ${oldPriceVal}
+                                    </span>
+                                  )}
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })
+                    ) : (
+                      <div className="py-8 px-4 text-center text-xs text-gray-500">
+                        No products found for &liquor;{query}&roque;.
+                      </div>
+                    )
+                  ) : matchedCategories.length > 0 ? (
+                    matchedCategories.map((category) => (
+                      <button
+                        key={category}
+                        type="button"
+                        onClick={() => handleCategorySelect(category)}
+                        className="w-full px-4 py-2.5 flex items-center justify-between text-left text-xs sm:text-[13px] text-gray-800 hover:bg-gray-50 hover:text-[#DB4444] transition"
+                      >
+                        <span className="font-medium">{category}</span>
+                        <span className="text-[11px] text-gray-400">
+                          Category →
+                        </span>
+                      </button>
+                    ))
+                  ) : (
+                    <div className="py-8 px-4 text-center text-xs text-gray-500">
+                      No categories found for &liquor;{query}&roque;.
+                    </div>
+                  )}
+                </div>
+
+                <div className="border-t border-gray-100 bg-gray-50/70">
+                  <button
+                    type="button"
+                    onClick={handleSeeAllResults}
+                    className="w-full py-2.5 text-center text-xs font-medium text-[#DB4444] hover:bg-gray-100 transition"
+                  >
+                    See all results
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
 
           <Link
             href="/wishlist"
             aria-label="Wishlist"
-            className="text-black hover:text-[#DB4444] transition"
+            className="relative text-black hover:text-[#DB4444] transition"
           >
             <svg
               viewBox="0 0 24 24"
@@ -219,6 +477,11 @@ export default function Navbar() {
                 strokeLinejoin="round"
               />
             </svg>
+            {wishlistCount > 0 && (
+              <span className="absolute -top-2 -right-2.5 bg-[#DB4444] text-white text-[10px] font-medium w-4 h-4 rounded-full flex items-center justify-center">
+                {wishlistCount}
+              </span>
+            )}
           </Link>
 
           <Link

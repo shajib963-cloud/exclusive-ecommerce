@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   categories,
+  computerItems,
   electronicsSubCategories,
   fashionBrands,
   phoneBrands,
@@ -222,12 +223,20 @@ function ShopContent() {
         return false;
       }
 
-      if (
-        selectedBrand &&
-        selectedBrand !== "All" &&
-        item.brand !== selectedBrand
-      ) {
-        return false;
+      if (selectedBrand && selectedBrand !== "All") {
+        if (
+          selectedCategory === "Electronics" &&
+          selectedSubCategory === "Computer"
+        ) {
+          const matchesComponent =
+            item.component === selectedBrand ||
+            String(item.name || "")
+              .toLowerCase()
+              .includes(selectedBrand.toLowerCase());
+          if (!matchesComponent) return false;
+        } else if (item.brand !== selectedBrand) {
+          return false;
+        }
       }
 
       if (typeof item.price === "number" && item.price > maxPrice) {
@@ -236,8 +245,8 @@ function ShopContent() {
 
       if (q) {
         const hay = `${item.name || ""} ${item.brand || ""} ${
-          item.category || ""
-        } ${item.subCategory || ""}`.toLowerCase();
+          item.component || ""
+        } ${item.category || ""} ${item.subCategory || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
 
@@ -290,7 +299,7 @@ function ShopContent() {
 
   const headingTitle =
     selectedCategory === "Electronics" &&
-    selectedSubCategory === "Phone" &&
+    (selectedSubCategory === "Phone" || selectedSubCategory === "Computer") &&
     selectedBrand !== "All"
       ? selectedBrand
       : (selectedCategory === "Woman's Fashion" ||
@@ -303,6 +312,15 @@ function ShopContent() {
 
   const showPhoneBreadcrumbBrands =
     selectedCategory === "Electronics" && selectedSubCategory === "Phone";
+
+  const showComputerBreadcrumbItems =
+    selectedCategory === "Electronics" && selectedSubCategory === "Computer";
+
+  const activePillOptions = showPhoneBreadcrumbBrands
+    ? phoneBrands
+    : showComputerBreadcrumbItems
+    ? computerItems
+    : null;
 
   return (
     <div
@@ -334,25 +352,31 @@ function ShopContent() {
                 </span>
               </>
             )}
+          {showComputerBreadcrumbItems && selectedBrand !== "All" && (
+            <>
+              <span>/</span>
+              <span className="text-gray-800 font-medium">{selectedBrand}</span>
+            </>
+          )}
         </div>
 
         <div className="lg:col-span-3 flex items-center justify-center">
-          {showPhoneBreadcrumbBrands && (
-            <div className="flex flex-wrap items-center justify-center gap-2 bg-[#F3F3F4] border border-gray-300/80 rounded-full px-3.5 py-1.5">
-              {phoneBrands.map((brand) => {
-                const active = selectedBrand === brand;
+          {activePillOptions && (
+            <div className="flex flex-wrap items-center justify-center gap-2 bg-[#F3F3F4] border border-gray-300/80 rounded-2xl px-3.5 py-2">
+              {activePillOptions.map((option) => {
+                const active = selectedBrand === option;
                 return (
                   <button
-                    key={brand}
+                    key={option}
                     type="button"
-                    onClick={() => handleSelectBrand(brand)}
+                    onClick={() => handleSelectBrand(option)}
                     className={`px-3 py-1 rounded-full text-xs font-medium border transition ${
                       active
                         ? "bg-[#7A0026] text-white border-[#7A0026] shadow-xs"
                         : "bg-[#F3F3F4] text-gray-700 border-gray-300 hover:border-[#7A0026] hover:text-[#7A0026]"
                     }`}
                   >
-                    {brand}
+                    {option}
                   </button>
                 );
               })}
